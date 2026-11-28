@@ -80,11 +80,14 @@ public final class SlagBridgeTests {
                 })
                 .thenWaitUntil(() -> h.assertTrue(run.level().isEmptyBlock(eastDeck)
                         && !victim[0].isAlive() && run.stats().gold > 0, "падение засчитано окружению"))
+                .thenWaitUntil(() -> h.assertTrue(player.tickCount >= 65,
+                        "закончилась ванильная защита после входа"))
                 .thenExecute(() -> {
                     h.assertTrue(run.level().isEmptyBlock(eastDeck.below()) && !run.level().isEmptyBlock(westDeck)
                             && !run.level().isEmptyBlock(center.offset(0, 0, 1))
                             && run.level().isEmptyBlock(center.offset(3, 1, -1)), "пила упала вместе с краем, проход цел");
                     player.setHealth(player.getMaxHealth());
+                    player.invulnerableTime = 0;
                     move(player, run, Vec3.atBottomCenterOf(slag.above()), 180);
                 })
                 .thenWaitUntil(() -> h.assertTrue(player.getY() >= run.arenaCenter().y && player.getHealth() < player.getMaxHealth(),
