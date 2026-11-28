@@ -1,0 +1,31 @@
+{
+  "school": "storm",
+  "slot": "special",
+  "icon": "minecraft:lightning_rod",
+  "classes": [
+    "archer"
+  ],
+  "rules": [
+    {
+      "event": "special",
+      "conditions": [
+        {
+          "type": "target_charged"
+        },
+        {
+          "type": "cooldown",
+          "seconds": 4
+        }
+      ],
+      "effects": [
+        {
+          "type": "lightning",
+          "damage": 3.0,
+          "chain": 1,
+          "chain_radius": 4,
+          "chain_multiplier": 0.6
+        }
+      ]
+    }
+  ]
+}

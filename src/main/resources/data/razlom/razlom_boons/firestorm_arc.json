@@ -1,0 +1,28 @@
+{
+  "school": "duo",
+  "slot": "passive",
+  "icon": "minecraft:magma_cream",
+  "rules": [
+    {
+      "event": "hit",
+      "conditions": [
+        {
+          "type": "target_burning"
+        },
+        {
+          "type": "target_charged"
+        },
+        {
+          "type": "cooldown",
+          "seconds": 5
+        }
+      ],
+      "effects": [
+        {
+          "type": "lightning",
+          "damage": 3.5
+        }
+      ]
+    }
+  ]
+}

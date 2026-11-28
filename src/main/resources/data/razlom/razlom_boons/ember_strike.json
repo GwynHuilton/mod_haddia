@@ -1,0 +1,25 @@
+{
+  "school": "flame",
+  "slot": "strike",
+  "icon": "minecraft:fire_charge",
+  "rules": [
+    {
+      "event": "strike",
+      "conditions": [
+        {
+          "type": "every_nth",
+          "n": 3
+        }
+      ],
+      "effects": [
+        {
+          "type": "explode",
+          "damage": 5,
+          "radius": 3,
+          "burn": 1,
+          "at": "self"
+        }
+      ]
+    }
+  ]
+}

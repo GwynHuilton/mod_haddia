@@ -1,0 +1,25 @@
+{
+  "school": "soul",
+  "slot": "dash",
+  "icon": "minecraft:soul_sand",
+  "classes": [
+    "hammer"
+  ],
+  "rules": [
+    {
+      "event": "dash_strike",
+      "conditions": [
+        {
+          "type": "cooldown",
+          "seconds": 6
+        }
+      ],
+      "effects": [
+        {
+          "type": "restore_dash",
+          "amount": 1
+        }
+      ]
+    }
+  ]
+}

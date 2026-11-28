@@ -1,0 +1,26 @@
+{
+  "school": "poison",
+  "classes": [
+    "archer"
+  ],
+  "slot": "strike",
+  "icon": "minecraft:fermented_spider_eye",
+  "rules": [
+    {
+      "event": "hit",
+      "conditions": [
+        {
+          "type": "every_nth",
+          "n": 3
+        }
+      ],
+      "effects": [
+        {
+          "type": "poison_cloud",
+          "damage": 1.8,
+          "radius": 2.5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "school": "poison",
+  "slot": "dash",
+  "icon": "minecraft:slime_ball",
+  "rules": [
+    {
+      "event": "dash",
+      "conditions": [],
+      "effects": [
+        {
+          "type": "poison_cloud",
+          "damage": 1,
+          "radius": 2.6
+        }
+      ]
+    }
+  ]
+}

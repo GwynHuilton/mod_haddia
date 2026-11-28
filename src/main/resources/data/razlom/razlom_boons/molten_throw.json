@@ -1,0 +1,16 @@
+{
+  "school": "flame",
+  "slot": "special",
+  "icon": "minecraft:magma_cream",
+  "rules": [
+    {
+      "event": "special",
+      "effects": [
+        {
+          "type": "add_burn",
+          "stacks": 2
+        }
+      ]
+    }
+  ]
+}

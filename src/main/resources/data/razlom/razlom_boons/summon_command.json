@@ -1,0 +1,21 @@
+{
+  "school": "summon",
+  "slot": "special",
+  "icon": "minecraft:iron_ingot",
+  "rules": [
+    {
+      "event": "kill",
+      "conditions": [
+        {
+          "type": "cooldown",
+          "seconds": 5
+        }
+      ],
+      "effects": [
+        {
+          "type": "call_ally"
+        }
+      ]
+    }
+  ]
+}

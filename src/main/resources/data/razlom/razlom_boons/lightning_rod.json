@@ -1,0 +1,23 @@
+{
+  "school": "storm",
+  "slot": "passive",
+  "icon": "minecraft:lightning_rod",
+  "rules": [
+    {
+      "event": "hurt",
+      "conditions": [
+        {
+          "type": "cooldown",
+          "seconds": 1.0
+        }
+      ],
+      "effects": [
+        {
+          "type": "lightning",
+          "target": "event_target",
+          "damage": 8
+        }
+      ]
+    }
+  ]
+}

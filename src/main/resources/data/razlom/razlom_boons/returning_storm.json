@@ -1,0 +1,27 @@
+{
+  "school": "storm",
+  "classes": [
+    "hammer"
+  ],
+  "slot": "special",
+  "icon": "minecraft:lightning_rod",
+  "rules": [
+    {
+      "event": "return_hit",
+      "conditions": [
+        {
+          "type": "cooldown",
+          "seconds": 0.7
+        }
+      ],
+      "effects": [
+        {
+          "type": "lightning",
+          "damage": 2.8,
+          "chain": 1,
+          "chain_radius": 4
+        }
+      ]
+    }
+  ]
+}

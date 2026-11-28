@@ -1,0 +1,26 @@
+{
+  "school": "light",
+  "classes": [
+    "sword"
+  ],
+  "slot": "special",
+  "icon": "minecraft:shield",
+  "rules": [
+    {
+      "event": "guard",
+      "conditions": [
+        {
+          "type": "cooldown",
+          "seconds": 3
+        }
+      ],
+      "effects": [
+        {
+          "type": "shield",
+          "amount": 2.5,
+          "max": 6
+        }
+      ]
+    }
+  ]
+}

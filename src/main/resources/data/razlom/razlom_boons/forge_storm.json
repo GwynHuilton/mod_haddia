@@ -1,0 +1,22 @@
+{
+  "school": "duo",
+  "slot": "passive",
+  "icon": "minecraft:nether_star",
+  "rules": [
+    {
+      "event": "hit",
+      "conditions": [
+        {
+          "type": "target_burn_at_least",
+          "n": 3
+        }
+      ],
+      "effects": [
+        {
+          "type": "add_charge",
+          "stacks": 1
+        }
+      ]
+    }
+  ]
+}

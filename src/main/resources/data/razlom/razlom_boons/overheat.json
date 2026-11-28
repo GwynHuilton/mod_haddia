@@ -1,0 +1,21 @@
+{
+  "school": "flame",
+  "slot": "passive",
+  "icon": "minecraft:blaze_powder",
+  "rules": [
+    {
+      "event": "outgoing",
+      "conditions": [
+        {
+          "type": "target_burning"
+        }
+      ],
+      "effects": [
+        {
+          "type": "damage_mult",
+          "mult": 1.25
+        }
+      ]
+    }
+  ]
+}

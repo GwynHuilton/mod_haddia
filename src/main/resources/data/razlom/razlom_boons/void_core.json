@@ -1,0 +1,26 @@
+{
+  "school": "void",
+  "classes": [
+    "mage"
+  ],
+  "slot": "special",
+  "icon": "minecraft:crying_obsidian",
+  "rules": [
+    {
+      "event": "special",
+      "conditions": [
+        {
+          "type": "cooldown",
+          "seconds": 2
+        }
+      ],
+      "effects": [
+        {
+          "type": "void_field",
+          "strength": 1.0,
+          "radius": 6
+        }
+      ]
+    }
+  ]
+}

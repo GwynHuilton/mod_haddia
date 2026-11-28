@@ -1,0 +1,24 @@
+{
+  "school": "void",
+  "slot": "strike",
+  "icon": "minecraft:obsidian",
+  "weapon": "rift_hammer",
+  "rules": [
+    {
+      "event": "finisher",
+      "conditions": [
+        {
+          "type": "cooldown",
+          "seconds": 3
+        }
+      ],
+      "effects": [
+        {
+          "type": "void_field",
+          "radius": 4,
+          "strength": 0.55
+        }
+      ]
+    }
+  ]
+}

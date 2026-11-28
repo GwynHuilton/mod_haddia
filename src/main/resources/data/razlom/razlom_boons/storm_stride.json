@@ -1,0 +1,27 @@
+{
+  "school": "storm",
+  "slot": "dash",
+  "icon": "minecraft:lightning_rod",
+  "weapon": "short_bow",
+  "rules": [
+    {
+      "event": "dash_strike",
+      "conditions": [
+        {
+          "type": "cooldown",
+          "seconds": 3
+        }
+      ],
+      "effects": [
+        {
+          "type": "add_charge",
+          "stacks": 2
+        },
+        {
+          "type": "restore_dash",
+          "amount": 1
+        }
+      ]
+    }
+  ]
+}

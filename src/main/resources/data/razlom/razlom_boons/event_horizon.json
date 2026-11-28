@@ -1,0 +1,27 @@
+{
+  "school": "void",
+  "slot": "strike",
+  "icon": "minecraft:obsidian",
+  "classes": [
+    "mage"
+  ],
+  "rules": [
+    {
+      "event": "strike",
+      "conditions": [
+        {
+          "type": "every_nth",
+          "n": 3
+        }
+      ],
+      "effects": [
+        {
+          "type": "pull",
+          "radius": 3.25,
+          "strength": 0.65,
+          "at": "target"
+        }
+      ]
+    }
+  ]
+}

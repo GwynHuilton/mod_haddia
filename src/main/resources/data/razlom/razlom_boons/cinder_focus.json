@@ -1,0 +1,59 @@
+{
+  "school": "flame",
+  "classes": [
+    "mage"
+  ],
+  "slot": "special",
+  "icon": "minecraft:fire_charge",
+  "rules": [
+    {
+      "event": "special",
+      "conditions": [
+        {
+          "type": "target_burning"
+        },
+        {
+          "type": "cooldown",
+          "seconds": 3
+        }
+      ],
+      "effects": [
+        {
+          "type": "explode",
+          "at": "target",
+          "damage": 4,
+          "radius": 2.5,
+          "burn": 1
+        }
+      ]
+    },
+    {
+      "event": "special",
+      "conditions": [
+        {
+          "type": "target_not_burning"
+        }
+      ],
+      "effects": [
+        {
+          "type": "add_burn",
+          "stacks": 1
+        }
+      ]
+    },
+    {
+      "event": "hit",
+      "conditions": [
+        {
+          "type": "target_not_burning"
+        }
+      ],
+      "effects": [
+        {
+          "type": "add_burn",
+          "stacks": 1
+        }
+      ]
+    }
+  ]
+}

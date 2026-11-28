@@ -1,0 +1,30 @@
+{
+  "school": "space",
+  "slot": "dash",
+  "icon": "minecraft:chorus_fruit",
+  "classes": [
+    "mage"
+  ],
+  "rules": [
+    {
+      "event": "dash",
+      "conditions": [
+        {
+          "type": "player_health_below",
+          "fraction": 0.4
+        },
+        {
+          "type": "cooldown",
+          "seconds": 7
+        }
+      ],
+      "effects": [
+        {
+          "type": "space_portal",
+          "strength": 0.75,
+          "at": "self"
+        }
+      ]
+    }
+  ]
+}

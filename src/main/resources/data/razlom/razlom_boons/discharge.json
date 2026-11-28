@@ -1,0 +1,7 @@
+{
+  "school": "storm", "slot": "passive", "icon": "minecraft:prismarine_crystals",
+  "rules": [
+    {"event": "dash_strike", "conditions": [{"type": "cooldown", "seconds": 0.05}],
+     "effects": [{"type": "lightning", "target": "event_target", "damage": 6, "chain": 2, "chain_radius": 5, "chain_multiplier": 1.0}]}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "school": "storm",
+  "slot": "special",
+  "icon": "minecraft:trident",
+  "rules": [
+    {
+      "event": "special",
+      "effects": [
+        {
+          "type": "lightning",
+          "target": "event_target",
+          "damage": 6,
+          "chain": 1,
+          "chain_radius": 5,
+          "chain_multiplier": 1.0
+        }
+      ]
+    }
+  ]
+}

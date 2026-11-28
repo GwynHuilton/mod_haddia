@@ -1,0 +1,7 @@
+{
+  "school": "storm", "slot": "strike", "icon": "minecraft:lightning_rod",
+  "rules": [
+    {"event": "strike", "conditions": [{"type": "every_nth", "n": 3}],
+     "effects": [{"type": "lightning", "target": "nearest", "radius": 8, "damage": 8}]}
+  ]
+}

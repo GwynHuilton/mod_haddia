@@ -1,0 +1,17 @@
+{
+  "school": "frost",
+  "slot": "strike",
+  "icon": "minecraft:packed_ice",
+  "rules": [
+    {
+      "event": "hit",
+      "conditions": [],
+      "effects": [
+        {
+          "type": "frost",
+          "ticks": 29
+        }
+      ]
+    }
+  ]
+}

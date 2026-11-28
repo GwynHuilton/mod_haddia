@@ -1,0 +1,18 @@
+{
+  "school": "frost",
+  "slot": "dash",
+  "icon": "minecraft:snowball",
+  "rules": [
+    {
+      "event": "dash",
+      "conditions": [],
+      "effects": [
+        {
+          "type": "shield",
+          "amount": 1.5,
+          "max": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "school": "duo",
+  "slot": "passive",
+  "icon": "minecraft:anvil",
+  "rules": [
+    {
+      "event": "hit",
+      "conditions": [
+        {
+          "type": "target_burning"
+        },
+        {
+          "type": "target_charged"
+        },
+        {
+          "type": "cooldown",
+          "seconds": 1
+        }
+      ],
+      "effects": [
+        {
+          "type": "explode",
+          "damage": 5,
+          "radius": 2
+        }
+      ]
+    }
+  ]
+}

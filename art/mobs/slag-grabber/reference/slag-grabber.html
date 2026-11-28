@@ -1,0 +1,118 @@
+<div id="slag-grabber">
+ <header><div class="sg-kicker">РАЗЛОМ · КОНЦЕПТ СУЩЕСТВА</div><h2>Шлакохват</h2><span class="sg-sub">Базальт / окисленная медь / огонь душ</span></header>
+ <canvas aria-label="Трёхмерный кубический Шлакохват с большой клешнёй, печью в груди и двумя трубами. Модель можно поворачивать." role="img"></canvas>
+ <div class="sg-actions"><button data-mode="idle" aria-pressed="true">Ожидание</button><button data-mode="walk" aria-pressed="false">Ходьба</button><button data-mode="attack" aria-pressed="false">Удар клешнёй</button><button data-mode="pause" aria-pressed="false">Пауза</button></div>
+ <div class="sg-angle"><label for="sg-angle">Поворот</label><input id="sg-angle" type="range" min="-180" max="180" value="-28" aria-label="Поворот модели в градусах"><output>−28°</output></div>
+ <div class="sg-caption" aria-live="polite">Ожидание · створки защищают ядро</div>
+</div>
+<style>
+#slag-grabber{--sg-bg:#171e25;--sg-text:#e8e8d7;background:var(--sg-bg);color:var(--sg-text);border-radius:12px;max-width:736px;margin:auto;font-family:system-ui,sans-serif;overflow:hidden}
+#slag-grabber header{padding:22px 24px 0;padding-right:100px}
+#slag-grabber .sg-kicker{font-size:10px;letter-spacing:2px;color:#95a6ad}
+#slag-grabber h2{font-size:26px;font-weight:500;margin:7px 0}
+#slag-grabber .sg-sub{font-size:12px;color:#b3c2c5}
+#slag-grabber canvas{width:100%;height:390px;display:block;touch-action:pan-y;cursor:grab}
+#slag-grabber .sg-actions{display:flex;flex-wrap:wrap;gap:7px;padding:0 20px}
+#slag-grabber button{background:#28343c;color:#dfe9e5;border:1px solid #48565c;border-radius:5px;padding:11px 13px;font:inherit;font-size:12px;cursor:pointer}
+#slag-grabber button[aria-pressed=true]{background:#b9d6c9;color:#162c29;border-color:#b9d6c9}
+#slag-grabber button:focus-visible{outline:2px solid #e5bd78;outline-offset:3px}
+#slag-grabber .sg-angle{display:flex;align-items:center;gap:14px;padding:18px 22px 5px;font-size:12px}
+#slag-grabber input{flex:1;min-width:50px;accent-color:#a7cbb8}
+#slag-grabber output{width:40px;text-align:right;color:#b3c2c5}
+#slag-grabber .sg-caption{padding:10px 22px 20px;font-size:12px;color:#b3c2c5;min-height:36px}
+@media(max-width:420px){#slag-grabber canvas{height:330px}#slag-grabber header{padding-left:18px}#slag-grabber button{padding:11px 9px}}
+</style>
+<script>
+(()=>{
+const root=document.getElementById('slag-grabber'),canvas=root.querySelector('canvas'),ctx=canvas.getContext('2d'),slider=root.querySelector('input'),out=root.querySelector('output'),caption=root.querySelector('.sg-caption');
+let yaw=-28*Math.PI/180,mode='idle',paused=matchMedia('(prefers-reduced-motion: reduce)').matches,time=0,start=0,last=0,W=640,H=390,scale=7.5,faces=[],phase='';
+const palettes={stone:['#454b50','#4b5258','#53595d','#3b4149','#575c60'],dark:['#242c32','#2b323b','#313a41','#273039'],copper:['#9d714b','#b17e51','#89613e','#bd8d5b'],oxide:['#406f65','#4d8274','#5b917c','#386257'],core:['#77d9c5','#a5f0d3','#56b6a9','#cbffe0'],hot:['#d8f9b9','#b7e5a6','#a0e7c3'],coal:['#25252c','#32313b','#3c3942'],ground:['#303b43','#334047','#37434a','#2d3942']};
+const rgb={};function shade(c,n){const v=rgb[c]||(rgb[c]=[1,3,5].map(k=>parseInt(c.slice(k,k+2),16)));return 'rgb('+v.map(x=>Math.round(x*n)).join(',')+')'}
+function rot(p,rx=0,ry=0,rz=0){let[x,y,z]=p;let q=y*Math.cos(rx)-z*Math.sin(rx);z=y*Math.sin(rx)+z*Math.cos(rx);y=q;q=x*Math.cos(ry)+z*Math.sin(ry);z=-x*Math.sin(ry)+z*Math.cos(ry);x=q;q=x*Math.cos(rz)-y*Math.sin(rz);y=x*Math.sin(rz)+y*Math.cos(rz);return[q,y,z]}
+function bone(x,y,z,rx=0,ry=0,rz=0){return p=>{let v=rot(p,rx,ry,rz);return[v[0]+x,v[1]+y,v[2]+z]}}
+const identity=p=>p;
+function camera(p){let v=rot(p,0,yaw,0),pitch=.21;return[v[0],v[1]*Math.cos(pitch)-v[2]*Math.sin(pitch),v[1]*Math.sin(pitch)+v[2]*Math.cos(pitch)]}
+function project(p){const v=camera(p);return[W/2+v[0]*scale,H*.85-v[1]*scale,v[2]]}
+function hash(x,y,z){const n=Math.sin(x*12.989+y*37.719+z*78.233)*43758.5453;return n-Math.floor(n)}
+// Each cuboid face is textured in a fixed pixel grid, with no smoothing.
+function box(x,y,z,w,h,d,mat,transform=identity,seed=1){
+const x0=x-w/2,x1=x+w/2,y0=y-h/2,y1=y+h/2,z0=z-d/2,z1=z+d/2;
+const defs=[[[x0,y0,z1],[w,0,0],[0,h,0],[0,0,1]],[[x1,y0,z0],[-w,0,0],[0,h,0],[0,0,-1]],[[x1,y0,z1],[0,0,-d],[0,h,0],[1,0,0]],[[x0,y0,z0],[0,0,d],[0,h,0],[-1,0,0]],[[x0,y1,z1],[w,0,0],[0,0,-d],[0,1,0]],[[x0,y0,z0],[w,0,0],[0,0,d],[0,-1,0]]];
+const palette=palettes[mat];
+for(let fi=0;fi<6;fi++){
+const[o,u,v,n]=defs[fi],a=transform(o),b=transform(o.map((q,k)=>q+n[k])),normal=b.map((q,k)=>q-a[k]);
+if(camera(normal)[2]<=0)continue;
+const bright=mat==='core'||mat==='hot'?1:Math.max(.5,.7+normal[1]*.24-normal[0]*.08+normal[2]*.1);
+const nu=Math.max(1,Math.ceil(Math.hypot(...u)/1.25)),nv=Math.max(1,Math.ceil(Math.hypot(...v)/1.25));
+for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){
+const pts=[[i/nu,j/nv],[(i+1)/nu,j/nv],[(i+1)/nu,(j+1)/nv],[i/nu,(j+1)/nv]].map(([s,t])=>project(transform(o.map((q,k)=>q+u[k]*s+v[k]*t))));
+faces.push({p:pts,z:pts.reduce((q,p)=>q+p[2],0)/4,c:shade(palette[Math.floor(hash(i+seed,j+fi,seed+fi)*palette.length)],bright)});
+}}
+}
+function render(){
+faces=[];let age=(time-start)/1000,atk=mode==='attack',walk=mode==='walk';
+let lift=atk?(age<.7?age/.7:age<.88?1-(age-.7)/.18:0):0;
+let recovery=atk&&age>=.88&&age<1.9;let open=recovery?Math.sin(Math.min(1,(age-.88)/.18)*Math.PI/2)*(age>1.65?(1.9-age)/.25:1):0;
+let breath=Math.sin(time/650)*.16,sway=walk?Math.sin(time/160):0;
+let bodyY=breath+(walk?Math.abs(sway)*.45:0)-(atk&&age>.8&&age<1.02?1:0);
+const body=bone(0,bodyY,0);
+// Low slab keeps a Minecraft block scale in the preview.
+box(0,-1.2,0,39,2,29,'ground',identity,5);
+// Short, heavy legs, broad square feet.
+for(const side of [-1,1]){
+const leg=bone(side*4,11+bodyY,0,walk?sway*side*.38:0);
+box(0,-4,0,5,8,6,'stone',leg,20+side);box(0,-8,1.2,6,3,8,'dark',leg,25+side);box(0,-1.8,3.15,4,2,.5,'copper',leg,30);
+}
+box(0,12,0,12,4,8,'dark',body,40);box(0,14.1,.5,14,2,9,'copper',body,41);
+box(0,21,-.5,14,12,10,'stone',body,43);
+// Rear coal hopper and uneven exhaust stacks.
+box(0,22,-7,12,9,4,'dark',body,50);box(0,26.5,-7,14,1.5,5,'copper',body,51);
+for(let i=0;i<4;i++)box(-4.5+i*3,27+(i%2)*.7,-7,2.7,2,3,'coal',body,60+i);
+box(-4.7,30,-4,3,10,3,'oxide',body,65);box(-4.7,35.2,-4,4,1.4,4,'copper',body,66);box(-4.7,36,-4,2,0.3,2,'dark',body,67);
+box(4.7,28.5,-4,3,7,3,'oxide',body,68);box(4.7,32.2,-4,4,1.4,4,'copper',body,69);box(4.7,33,-4,2,0.3,2,'dark',body,70);
+// Recessed furnace and split armoured shutters.
+box(0,21,4.6,10,9,1,'dark',body,80);box(0,21,5.2,6,6,.4,'core',body,81);box(0,21,5.5,2,3,.3,'hot',body,82);
+for(const side of [-1,1]){
+const door=bone(side*4.7,21+bodyY,5.7,0,side*open*1.25,0);
+box(-side*2.05,0,0,4.1,8,1.4,'oxide',door,90+side);
+box(-side*2.05,3.4,.8,4.1,1,.3,'copper',door,92);box(-side*2.05,-3.4,.8,4.1,1,.3,'copper',door,93);
+for(let q=-1;q<=1;q++)box(-side*2.05,q*1.6,.8,2.1,.55,.3,'dark',door,96);
+}
+// A small block head tucked between the shoulders, with a flat brow.
+const head=bone(0,29+bodyY,1.2,0,Math.sin(time/1300)*.07,0);
+box(0,0,0,8,6,7,'stone',head,100);box(0,1.2,3.7,9,2,1,'dark',head,101);
+box(-2,-.3,3.55,1.5,1,.35,'hot',head,102);box(2,-.3,3.55,1.5,1,.35,'hot',head,103);
+box(0,-2,3.6,3,1,.5,'oxide',head,104);
+// Left hand: a smaller utility pincer.
+const left=bone(-9.4,25+bodyY,0,walk?-sway*.2:Math.sin(time/800)*.025,0,-.08);
+box(0,-2.5,0,5,7,7,'stone',left,110);box(0,-6,0,3,3,4,'copper',left,111);box(0,-9,.6,4,5,5,'oxide',left,112);
+box(-1.5,-12,1,1.5,3,4,'dark',left,113);box(1.5,-12,1,1.5,3,4,'dark',left,114);
+// Right arm: one massive industrial crusher, asymmetry drives recognition.
+const right=bone(10,25+bodyY,0,-lift*2.25+(walk?sway*.13:0),0,.08);
+box(0,-1.8,0,7,6,8,'stone',right,120);box(0,-5,0,4,3,5,'copper',right,121);
+box(0,-9,1,9,7,9,'oxide',right,122);box(0,-6.2,1,9.8,1.5,9.8,'copper',right,123);
+let gape=atk?lift*2:.5+Math.sin(time/700)*.15;
+for(const side of [-1,1]){
+box(side*(3+gape),-13,2,3,5,8,'stone',right,130+side);box(side*(2.3+gape),-15.4,3.5,3.5,1.8,5,'dark',right,133+side);
+box(side*(3.2+gape),-11,6.1,2,1.5,.5,'copper',right,135+side);
+}
+ctx.clearRect(0,0,W,H);ctx.fillStyle='#171e25';ctx.fillRect(0,0,W,H);
+faces.sort((a,b)=>a.z-b.z);
+for(const f of faces){ctx.fillStyle=f.c;ctx.beginPath();f.p.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill();ctx.strokeStyle=f.c;ctx.lineWidth=.45;ctx.stroke()}
+// Cubical soot, kept small enough that the silhouette stays legible.
+for(let i=0;i<6;i++){
+let u=(time/1100+i*.49)%2.5;let p=project([-4.7+Math.sin(i*3+u)*u*.4,36+u*2.8+bodyY,-4]);ctx.globalAlpha=(1-u/2.5)*.35;ctx.fillStyle='#8fa5a4';let s=3+u*3;ctx.fillRect(p[0]-s/2,p[1]-s/2,s,s)
+}ctx.globalAlpha=1;
+let next=atk?(age<.7?'Замах · клешня поднята':age<.88?'Удар · рывок в сторону':age<1.9?'Перегрев · ядро открыто для контратаки':'Ожидание · створки защищают ядро'):walk?'Ходьба · тяжёлые короткие шаги':'Ожидание · створки защищают ядро';
+if(next!==phase){caption.textContent=next;phase=next}
+if(atk&&age>2.1){mode='idle';buttons()}
+}
+function resize(){W=Math.max(280,root.clientWidth);H=W<421?330:390;let dpr=Math.min(2,devicePixelRatio||1);canvas.width=Math.round(W*dpr);canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);scale=Math.min(W/58,H/46);render()}
+function buttons(){root.querySelectorAll('[data-mode]').forEach(b=>{const m=b.dataset.mode;b.setAttribute('aria-pressed',String(m==='pause'?paused:mode===m));if(m==='pause')b.textContent=paused?'Продолжить':'Пауза'})}
+root.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.mode==='pause')paused=!paused;else{mode=b.dataset.mode;start=time;paused=false}buttons();render()}));
+slider.addEventListener('input',()=>{yaw=Number(slider.value)*Math.PI/180;out.textContent=slider.value+'°';render()});
+let drag=null;canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,yaw};canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!drag)return;yaw=drag.yaw+(e.clientX-drag.x)*.012;yaw=((yaw+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;slider.value=Math.round(yaw*180/Math.PI);out.textContent=slider.value+'°';render()});canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);
+function frame(now){if(last&&!paused)time+=Math.min(60,now-last);last=now;render();requestAnimationFrame(frame)}
+new ResizeObserver(resize).observe(root);buttons();resize();requestAnimationFrame(frame);
+})();
+</script>

@@ -1,0 +1,135 @@
+{
+  "type": "combat",
+  "theme": "slag_bridge",
+  "start": false,
+  "size": 33,
+  "wall_height": 7,
+  "floor": "minecraft:polished_blackstone_bricks",
+  "floor_accent": "minecraft:cracked_polished_blackstone_bricks",
+  "wall": "minecraft:blackstone",
+  "pillar": "minecraft:polished_basalt",
+  "light": "minecraft:shroomlight",
+  "entry": [
+    0,
+    4
+  ],
+  "doors": [
+    [
+      -3,
+      -16
+    ],
+    [
+      3,
+      -16
+    ]
+  ],
+  "spawns": [
+    [
+      0,
+      -13
+    ],
+    [
+      3,
+      -14
+    ],
+    [
+      -3,
+      -14
+    ],
+    [
+      3,
+      -10
+    ],
+    [
+      -3,
+      -10
+    ],
+    [
+      0,
+      13
+    ],
+    [
+      -3,
+      14
+    ],
+    [
+      3,
+      14
+    ],
+    [
+      -3,
+      10
+    ],
+    [
+      3,
+      10
+    ]
+  ],
+  "hazards": [
+    {
+      "type": "casting_mold",
+      "pos": [
+        0,
+        2
+      ],
+      "dir": "north"
+    }
+  ],
+  "glows": [
+    [
+      -5,
+      -2,
+      0,
+      5,
+      "FF5121"
+    ],
+    [
+      5,
+      -2,
+      0,
+      5,
+      "FF5121"
+    ],
+    [
+      -5,
+      -2,
+      11,
+      4,
+      "FF782A"
+    ],
+    [
+      5,
+      -2,
+      -11,
+      4,
+      "FF782A"
+    ]
+  ],
+  "encounter": [
+    {
+      "pattern": "bridge_pincer",
+      "enemies": {
+        "imp": 8,
+        "slag_droplet": 2
+      }
+    },
+    {
+      "pattern": "bridge_pincer",
+      "enemies": {
+        "furnace_hound": 2,
+        "mage": 1
+      }
+    },
+    {
+      "pattern": "bridge_north",
+      "enemies": {
+        "elite_founder": 1,
+        "urn_bearer": 2
+      }
+    }
+  ],
+  "next": [
+    "razlom:foundry",
+    "razlom:foundry_reverse"
+  ]
+}

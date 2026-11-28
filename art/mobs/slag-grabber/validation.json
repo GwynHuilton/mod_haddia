@@ -1,0 +1,70 @@
+{
+  "model_sha256": "18969bacffcc40bd49584c674c7b0df5f70dc9d8f683297661143dce4c959381",
+  "exported_cuboids": 159,
+  "helper_cuboids": 3,
+  "bones": 25,
+  "animations": [
+    "idle",
+    "walk",
+    "claw_slam",
+    "claw_sweep",
+    "overheat",
+    "hurt",
+    "death"
+  ],
+  "closed_loops": [
+    "idle",
+    "walk"
+  ],
+  "bounds_px": [
+    [
+      -15.45,
+      0.0,
+      -12.25
+    ],
+    [
+      19.9,
+      43.2,
+      9.1
+    ]
+  ],
+  "bounds_blocks": [
+    2.2094,
+    2.7,
+    1.3344
+  ],
+  "minimum_thickness_px": 0.34999999999999964,
+  "uv_faces": 972,
+  "uv_overlap": false,
+  "embedded_png_matches": true,
+  "feet": {
+    "idle": {
+      "minimum_y": 0.0,
+      "max_support_gap_px": 0.0
+    },
+    "walk": {
+      "minimum_y": -0.021,
+      "max_support_gap_px": 0.0
+    }
+  },
+  "crusher_gap_closed_px": 1.1,
+  "crusher_gap_open_px": 7.42,
+  "animation_floor_min_y": {
+    "idle": 0.0,
+    "walk": -0.021,
+    "claw_slam": 0.0,
+    "claw_sweep": 0.0,
+    "overheat": 0.0,
+    "hurt": 0.0,
+    "death": -0.0
+  },
+  "core_visible_rays": {
+    "closed": 1,
+    "open": 7,
+    "total": 7
+  },
+  "not_verified": [
+    "Blockbench UI editing session"
+  ],
+  "intersection_scope": "feet/floor, opposing crusher teeth, shutters/core clearance and sampled poses; armor overlaps at seams are intentional"
+}

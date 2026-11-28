@@ -1,0 +1,23 @@
+{
+  "school": "light",
+  "slot": "special",
+  "icon": "minecraft:feather",
+  "weapon": "sword_and_shield",
+  "rules": [
+    {
+      "event": "guard",
+      "conditions": [
+        {
+          "type": "cooldown",
+          "seconds": 3
+        }
+      ],
+      "effects": [
+        {
+          "type": "restore_dash",
+          "amount": 1
+        }
+      ]
+    }
+  ]
+}

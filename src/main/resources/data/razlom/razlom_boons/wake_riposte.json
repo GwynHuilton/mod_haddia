@@ -1,0 +1,28 @@
+{
+  "school": "decay",
+  "classes": [
+    "sword"
+  ],
+  "slot": "strike",
+  "icon": "minecraft:iron_sword",
+  "rules": [
+    {
+      "event": "outgoing",
+      "conditions": [
+        {
+          "type": "damage_kind",
+          "is": "strike,dash_strike"
+        },
+        {
+          "type": "recent_guard"
+        }
+      ],
+      "effects": [
+        {
+          "type": "damage_mult",
+          "mult": 1.42
+        }
+      ]
+    }
+  ]
+}

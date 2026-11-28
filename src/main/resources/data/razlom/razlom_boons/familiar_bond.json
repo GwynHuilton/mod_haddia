@@ -1,0 +1,26 @@
+{
+  "school": "summon",
+  "classes": [
+    "mage"
+  ],
+  "slot": "special",
+  "icon": "minecraft:bone",
+  "rules": [
+    {
+      "event": "ally_hit",
+      "conditions": [
+        {
+          "type": "cooldown",
+          "seconds": 3
+        }
+      ],
+      "effects": [
+        {
+          "type": "shield",
+          "amount": 2.5,
+          "max": 5
+        }
+      ]
+    }
+  ]
+}

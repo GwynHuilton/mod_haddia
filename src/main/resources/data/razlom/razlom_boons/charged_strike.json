@@ -1,0 +1,16 @@
+{
+  "school": "storm",
+  "slot": "strike",
+  "icon": "minecraft:copper_ingot",
+  "rules": [
+    {
+      "event": "hit",
+      "effects": [
+        {
+          "type": "add_charge",
+          "stacks": 1
+        }
+      ]
+    }
+  ]
+}

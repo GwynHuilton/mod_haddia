@@ -1,0 +1,22 @@
+{
+  "school": "void",
+  "slot": "dash",
+  "icon": "minecraft:crying_obsidian",
+  "rules": [
+    {
+      "event": "dash",
+      "conditions": [
+        {
+          "type": "cooldown",
+          "seconds": 4
+        }
+      ],
+      "effects": [
+        {
+          "type": "void_field",
+          "strength": 0.7
+        }
+      ]
+    }
+  ]
+}

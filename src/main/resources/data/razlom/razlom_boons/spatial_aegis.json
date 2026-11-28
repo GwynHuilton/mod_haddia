@@ -1,0 +1,26 @@
+{
+  "school": "space",
+  "classes": [
+    "mage"
+  ],
+  "slot": "special",
+  "icon": "minecraft:ender_eye",
+  "rules": [
+    {
+      "event": "special",
+      "conditions": [
+        {
+          "type": "cooldown",
+          "seconds": 4
+        }
+      ],
+      "effects": [
+        {
+          "type": "shield",
+          "amount": 3,
+          "max": 8
+        }
+      ]
+    }
+  ]
+}

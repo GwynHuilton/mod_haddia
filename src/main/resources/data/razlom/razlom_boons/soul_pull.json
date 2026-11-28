@@ -1,0 +1,23 @@
+{
+  "school": "soul",
+  "slot": "special",
+  "icon": "minecraft:soul_lantern",
+  "rules": [
+    {
+      "event": "special",
+      "conditions": [
+        {
+          "type": "cooldown",
+          "seconds": 0.5
+        }
+      ],
+      "effects": [
+        {
+          "type": "pull",
+          "radius": 4,
+          "strength": 0.9
+        }
+      ]
+    }
+  ]
+}

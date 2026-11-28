@@ -1,0 +1,18 @@
+{
+  "school": "decay",
+  "slot": "dash",
+  "icon": "minecraft:echo_shard",
+  "rules": [
+    {
+      "event": "dash",
+      "conditions": [],
+      "effects": [
+        {
+          "type": "pull",
+          "radius": 3,
+          "strength": 0.7
+        }
+      ]
+    }
+  ]
+}

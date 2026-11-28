@@ -1,0 +1,28 @@
+{
+  "school": "flame",
+  "slot": "strike",
+  "icon": "minecraft:blaze_powder",
+  "weapon": "spellbinder_staff",
+  "rules": [
+    {
+      "event": "hit",
+      "conditions": [
+        {
+          "type": "every_nth",
+          "n": 3
+        }
+      ],
+      "effects": [
+        {
+          "type": "add_burn",
+          "stacks": 2
+        },
+        {
+          "type": "spread_burn",
+          "radius": 3.5,
+          "fraction": 0.65
+        }
+      ]
+    }
+  ]
+}

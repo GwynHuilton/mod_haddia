@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "lit=false,relay=false,valve=false": {
+      "model": "minecraft:block/oxidized_copper_bulb"
+    },
+    "lit=false,relay=false,valve=true": {
+      "model": "minecraft:block/exposed_copper_bulb"
+    },
+    "lit=false,relay=true,valve=false": {
+      "model": "minecraft:block/weathered_copper_bulb"
+    },
+    "lit=false,relay=true,valve=true": {
+      "model": "minecraft:block/weathered_copper_bulb"
+    },
+    "lit=true,relay=false,valve=false": {
+      "model": "minecraft:block/oxidized_copper_bulb_lit"
+    },
+    "lit=true,relay=false,valve=true": {
+      "model": "minecraft:block/exposed_copper_bulb_lit"
+    },
+    "lit=true,relay=true,valve=false": {
+      "model": "minecraft:block/weathered_copper_bulb_lit"
+    },
+    "lit=true,relay=true,valve=true": {
+      "model": "minecraft:block/weathered_copper_bulb_lit"
+    }
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "type": "combat",
+  "theme": "foundry_hall",
+  "mirror": false,
+  "start": false,
+  "next": [
+    "razlom:arena_01",
+    "razlom:foundry_yard"
+  ],
+  "routes": [
+    {
+      "door": 0,
+      "room": "razlom:columbarium",
+      "reward": "rare_boon",
+      "depth": 3
+    },
+    {
+      "door": 1,
+      "room": "razlom:bone_gallery",
+      "reward": "boon"
+    }
+  ],
+  "size": 33,
+  "wall_height": 10,
+  "floor": "minecraft:polished_blackstone_bricks",
+  "floor_accent": "minecraft:cracked_polished_blackstone_bricks",
+  "wall": "minecraft:blackstone",
+  "light": "minecraft:shroomlight",
+  "pillar": "minecraft:polished_basalt",
+  "pillar_height": 2,
+  "pillars": [
+    [-10, -5],
+    [-10, -4],
+    [-10, -3],
+    [-10, -2],
+    [-10, 4],
+    [-10, 5],
+    [-10, 6],
+    [-10, 7],
+    [10, -5],
+    [10, -4],
+    [10, -3],
+    [10, -2],
+    [10, 4],
+    [10, 5],
+    [10, 6],
+    [10, 7],
+    [-11, 7],
+    [11, 7]
+  ],
+  "entry": [0, 14],
+  "doors": [
+    [-8, -16],
+    [8, -16]
+  ],
+  "arches": [
+    [-16, -8],
+    [16, 2]
+  ],
+  "spawns": [
+    [-14, -9],
+    [-14, -6],
+    [-14, -3],
+    [14, -1],
+    [14, 2],
+    [14, 5],
+    [-14, -12],
+    [-14, 8],
+    [14, -12],
+    [14, 8]
+  ],
+  "hazards": [
+    {
+      "type": "urn",
+      "pos": [-12, -8]
+    },
+    {
+      "type": "urn",
+      "pos": [-12, -4]
+    },
+    {
+      "type": "urn",
+      "pos": [12, 0]
+    },
+    {
+      "type": "urn",
+      "pos": [12, 4]
+    },
+    {
+      "type": "press",
+      "pos": [-11, 6],
+      "dir": "north"
+    },
+    {
+      "type": "valve",
+      "pos": [-12, 9],
+      "dir": "north"
+    },
+    {
+      "type": "valve",
+      "pos": [12, -4],
+      "dir": "south"
+    }
+  ],
+  "encounter": [
+    {"pattern": "west", "enemies": {"imp": 2, "mage": 1, "slag_droplet": 1}},
+    {"pattern": "east", "enemies": {"imp": 1, "founder": 1, "chain_hunter": 1}},
+    {"pattern": "guarded_crossfire", "enemies": {"imp": 1, "founder": 1, "mage": 1, "archer": 1, "ember_acolyte": 1}}
+  ],
+  "decor": [
+    {
+      "model": "brazier",
+      "pos": [-4, -14],
+      "facing": "south"
+    },
+    {
+      "model": "brazier",
+      "pos": [4, -14],
+      "facing": "south"
+    },
+    {
+      "model": "brazier",
+      "pos": [-5, 13],
+      "facing": "south"
+    },
+    {
+      "model": "brazier",
+      "pos": [5, 13],
+      "facing": "south"
+    }
+  ],
+  "side_drains": true,
+  "late_encounter": [
+    {
+      "pattern": "west",
+      "enemies": {
+        "imp": 2,
+        "mage": 1,
+        "founder": 1,
+        "ember_acolyte": 1,
+        "slag_droplet": 1
+      }
+    },
+    {
+      "pattern": "east",
+      "enemies": {
+        "imp": 3,
+        "founder": 1,
+        "mage": 1,
+        "ember_acolyte": 1,
+        "furnace_hound": 1
+      }
+    },
+    {
+      "pattern": "guarded_crossfire",
+      "enemies": {
+        "imp": 3,
+        "archer": 1,
+        "mage": 1,
+        "ember_acolyte": 1,
+        "elite_founder": 1,
+        "elite_chain_hunter": 1
+      }
+    }
+  ],
+  "walls": [
+    {
+      "bounds": [-5, -6, -5, -3],
+      "height": 3,
+      "block": "minecraft:polished_basalt"
+    },
+    {
+      "bounds": [6, 0, 8, 0],
+      "height": 2,
+      "block": "minecraft:polished_basalt"
+    },
+    {
+      "bounds": [5, 4, 5, 6],
+      "height": 2,
+      "block": "minecraft:polished_basalt"
+    },
+    {
+      "bounds": [-8, 7, -7, 7],
+      "height": 2,
+      "block": "minecraft:polished_basalt"
+    }
+  ],
+  "floor_marks": [
+    {
+      "bounds": [-15, -11, -15, 10],
+      "block": "minecraft:polished_deepslate"
+    },
+    {
+      "bounds": [15, -11, 15, 10],
+      "block": "minecraft:polished_deepslate"
+    },
+    {
+      "bounds": [-3, -10, 3, -10],
+      "block": "minecraft:chiseled_polished_blackstone"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "school": "frost",
+  "slot": "special",
+  "icon": "minecraft:blue_ice",
+  "rules": [
+    {
+      "event": "special",
+      "conditions": [],
+      "effects": [
+        {
+          "type": "frost",
+          "ticks": 70
+        }
+      ]
+    }
+  ]
+}

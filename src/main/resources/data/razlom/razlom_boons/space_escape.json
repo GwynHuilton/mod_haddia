@@ -1,0 +1,22 @@
+{
+  "school": "space",
+  "slot": "dash",
+  "icon": "minecraft:chorus_fruit",
+  "rules": [
+    {
+      "event": "dash",
+      "conditions": [
+        {
+          "type": "cooldown",
+          "seconds": 4
+        }
+      ],
+      "effects": [
+        {
+          "type": "space_portal",
+          "strength": 0.65
+        }
+      ]
+    }
+  ]
+}

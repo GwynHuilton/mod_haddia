@@ -1,0 +1,19 @@
+{
+  "units": "model pixels; 16 = block",
+  "smoke_socket_L": [
+    -5.5,
+    43.3,
+    -5.6
+  ],
+  "smoke_socket_R": [
+    5.5,
+    40,
+    -5.6
+  ],
+  "core_sparks": [
+    0,
+    24.8,
+    8.5
+  ],
+  "preview_group": "particles_preview; visibility=false, export=false"
+}

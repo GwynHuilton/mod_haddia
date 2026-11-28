@@ -1,0 +1,20 @@
+{
+  "school": "frost",
+  "classes": [
+    "archer"
+  ],
+  "slot": "dash",
+  "icon": "minecraft:ice",
+  "rules": [
+    {
+      "event": "dash",
+      "conditions": [],
+      "effects": [
+        {
+          "type": "frost_trail",
+          "ticks": 42
+        }
+      ]
+    }
+  ]
+}

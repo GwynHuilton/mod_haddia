@@ -1,0 +1,22 @@
+{
+  "school": "soul",
+  "slot": "strike",
+  "icon": "minecraft:soul_torch",
+  "rules": [
+    {
+      "event": "hit",
+      "conditions": [
+        {
+          "type": "chance",
+          "p": 0.3
+        }
+      ],
+      "effects": [
+        {
+          "type": "heal",
+          "amount": 1
+        }
+      ]
+    }
+  ]
+}

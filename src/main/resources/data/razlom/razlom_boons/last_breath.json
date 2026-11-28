@@ -1,0 +1,31 @@
+{
+  "school": "soul",
+  "slot": "passive",
+  "icon": "minecraft:totem_of_undying",
+  "rules": [
+    {
+      "event": "hurt",
+      "conditions": [
+        {
+          "type": "player_health_below",
+          "fraction": 0.3
+        },
+        {
+          "type": "cooldown",
+          "seconds": 30
+        }
+      ],
+      "effects": [
+        {
+          "type": "shield",
+          "amount": 6,
+          "max": 10
+        },
+        {
+          "type": "restore_dash",
+          "amount": 1
+        }
+      ]
+    }
+  ]
+}

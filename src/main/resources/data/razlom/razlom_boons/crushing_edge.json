@@ -1,0 +1,25 @@
+{
+  "school": "decay",
+  "slot": "strike",
+  "icon": "minecraft:iron_ingot",
+  "weapon": "heavy_sword",
+  "rules": [
+    {
+      "event": "strike",
+      "conditions": [
+        {
+          "type": "cooldown",
+          "seconds": 3
+        }
+      ],
+      "effects": [
+        {
+          "type": "pull",
+          "at": "target",
+          "radius": 3,
+          "strength": 0.65
+        }
+      ]
+    }
+  ]
+}

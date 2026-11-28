@@ -1,0 +1,6 @@
+{
+  "school": "flame", "slot": "strike", "icon": "minecraft:blaze_powder",
+  "rules": [
+    {"event": "hit", "effects": [{"type": "add_burn", "stacks": 1}]}
+  ]
+}

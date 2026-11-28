@@ -1,0 +1,27 @@
+{
+  "school": "poison",
+  "slot": "strike",
+  "icon": "minecraft:spider_eye",
+  "classes": [
+    "archer"
+  ],
+  "rules": [
+    {
+      "event": "kill",
+      "conditions": [
+        {
+          "type": "cooldown",
+          "seconds": 4
+        }
+      ],
+      "effects": [
+        {
+          "type": "poison_cloud",
+          "damage": 1.2,
+          "radius": 2.75,
+          "at": "target"
+        }
+      ]
+    }
+  ]
+}

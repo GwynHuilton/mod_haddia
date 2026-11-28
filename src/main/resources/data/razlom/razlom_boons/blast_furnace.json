@@ -1,0 +1,31 @@
+{
+  "school": "flame",
+  "slot": "special",
+  "icon": "minecraft:blaze_powder",
+  "classes": [
+    "mage"
+  ],
+  "rules": [
+    {
+      "event": "special",
+      "conditions": [
+        {
+          "type": "target_burning"
+        },
+        {
+          "type": "cooldown",
+          "seconds": 4
+        }
+      ],
+      "effects": [
+        {
+          "type": "explode",
+          "damage": 2.5,
+          "radius": 2,
+          "burn": 1,
+          "at": "target"
+        }
+      ]
+    }
+  ]
+}

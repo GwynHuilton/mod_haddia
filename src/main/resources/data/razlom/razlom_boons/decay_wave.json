@@ -1,0 +1,26 @@
+{
+  "school": "decay",
+  "slot": "special",
+  "icon": "minecraft:fermented_spider_eye",
+  "rules": [
+    {
+      "event": "outgoing",
+      "conditions": [
+        {
+          "type": "damage_kind",
+          "is": "special"
+        },
+        {
+          "type": "target_health_below",
+          "fraction": 0.5
+        }
+      ],
+      "effects": [
+        {
+          "type": "damage_mult",
+          "mult": 1.42
+        }
+      ]
+    }
+  ]
+}

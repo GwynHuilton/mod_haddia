@@ -1,0 +1,17 @@
+{
+  "school": "soul",
+  "slot": "passive",
+  "icon": "minecraft:gold_nugget",
+  "rules": [
+    {
+      "event": "kill",
+      "conditions": [],
+      "effects": [
+        {
+          "type": "gold",
+          "amount": 2
+        }
+      ]
+    }
+  ]
+}

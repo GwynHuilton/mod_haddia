@@ -1,0 +1,22 @@
+{
+  "school": "void",
+  "slot": "strike",
+  "icon": "minecraft:ender_eye",
+  "rules": [
+    {
+      "event": "hit",
+      "conditions": [
+        {
+          "type": "every_nth",
+          "n": 4
+        }
+      ],
+      "effects": [
+        {
+          "type": "void_field",
+          "strength": 0.8
+        }
+      ]
+    }
+  ]
+}

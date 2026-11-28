@@ -1,0 +1,30 @@
+{
+  "school": "frost",
+  "classes": [
+    "archer"
+  ],
+  "slot": "dash",
+  "icon": "minecraft:snowball",
+  "rules": [
+    {
+      "event": "dash_strike",
+      "conditions": [
+        {
+          "type": "cooldown",
+          "seconds": 2
+        }
+      ],
+      "effects": [
+        {
+          "type": "frost",
+          "ticks": 55
+        },
+        {
+          "type": "shield",
+          "amount": 2,
+          "max": 6
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "school": "space",
+  "slot": "strike",
+  "icon": "minecraft:amethyst_shard",
+  "rules": [
+    {
+      "event": "hit",
+      "conditions": [
+        {
+          "type": "every_nth",
+          "n": 4
+        }
+      ],
+      "effects": [
+        {
+          "type": "space_portal",
+          "strength": 1
+        }
+      ]
+    }
+  ]
+}

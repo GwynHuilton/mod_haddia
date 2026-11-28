@@ -1,0 +1,25 @@
+{
+  "school": "soul",
+  "classes": [
+    "hammer"
+  ],
+  "slot": "special",
+  "icon": "minecraft:soul_lantern",
+  "rules": [
+    {
+      "event": "return_hit",
+      "conditions": [
+        {
+          "type": "cooldown",
+          "seconds": 4
+        }
+      ],
+      "effects": [
+        {
+          "type": "heal",
+          "amount": 2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "school": "storm",
+  "slot": "dash",
+  "icon": "minecraft:light_blue_dye",
+  "rules": [
+    {
+      "event": "dash",
+      "effects": [
+        {
+          "type": "lightning",
+          "target": "nearest",
+          "radius": 6,
+          "damage": 5
+        }
+      ]
+    }
+  ]
+}

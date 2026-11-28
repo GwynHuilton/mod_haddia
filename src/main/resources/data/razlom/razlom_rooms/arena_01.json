@@ -1,0 +1,157 @@
+{
+  "type": "combat",
+  "theme": "necropolis",
+  "mirror": true,
+  "size": 29,
+  "wall_height": 6,
+  "floor": "minecraft:polished_blackstone_bricks",
+  "floor_accent": "minecraft:cracked_polished_blackstone_bricks",
+  "wall": "minecraft:blackstone",
+  "light": "minecraft:sea_lantern",
+  "pillar": "minecraft:polished_basalt",
+  "pillar_height": 2,
+  "pillars": [
+    [-7, -4],
+    [-7, -3],
+    [-7, -2],
+    [-7, 1],
+    [-7, 2],
+    [-7, 3],
+    [7, -4],
+    [7, -3],
+    [7, -2],
+    [7, 1],
+    [7, 2],
+    [7, 3],
+    [-8, 3],
+    [-9, 3],
+    [-10, 3],
+    [8, 3],
+    [9, 3],
+    [10, 3]
+  ],
+  "spawns": [
+    [-11, -10],
+    [11, -10],
+    [-9, -8],
+    [9, -8],
+    [0, -9],
+    [-11, 0],
+    [11, 0],
+    [-9, 9],
+    [9, 9],
+    [0, 8],
+    [-4, 7],
+    [4, 7]
+  ],
+  "entry": [0, 12],
+  "arches": [
+    [-14, -7],
+    [14, -7]
+  ],
+  "next": [
+    "razlom:foundry",
+    "razlom:foundry_reverse"
+  ],
+  "start": true,
+  "doors": [
+    [0, -14]
+  ],
+  "encounter": [
+    {
+      "pattern": "pincer",
+      "enemies": {
+        "imp": 3,
+        "archer": 1
+      }
+    },
+    {
+      "pattern": "ambush",
+      "enemies": {
+        "imp": 4,
+        "archer": 1
+      }
+    },
+    {
+      "pattern": "crossfire",
+      "enemies": {
+        "imp": 5,
+        "archer": 1,
+        "volley_archer": 1
+      }
+    }
+  ],
+  "decor": [
+    {
+      "model": "brazier",
+      "pos": [-4, -12],
+      "facing": "south"
+    },
+    {
+      "model": "brazier",
+      "pos": [4, -12],
+      "facing": "south"
+    },
+    {
+      "model": "brazier",
+      "pos": [-4, 11],
+      "facing": "south"
+    },
+    {
+      "model": "brazier",
+      "pos": [4, 11],
+      "facing": "south"
+    }
+  ],
+  "walls": [
+    {
+      "bounds": [-10, -5, -10, -3],
+      "height": 2,
+      "block": "minecraft:polished_basalt"
+    },
+    {
+      "bounds": [10, -5, 10, -3],
+      "height": 2,
+      "block": "minecraft:polished_basalt"
+    }
+  ],
+  "floor_marks": [
+    {
+      "bounds": [-12, -9, -12, 8],
+      "block": "minecraft:polished_deepslate"
+    },
+    {
+      "bounds": [-13, -10, -11, -10],
+      "block": "minecraft:chiseled_polished_blackstone"
+    },
+    {
+      "bounds": [12, -9, 12, 8],
+      "block": "minecraft:polished_deepslate"
+    },
+    {
+      "bounds": [11, -10, 13, -10],
+      "block": "minecraft:chiseled_polished_blackstone"
+    },
+    {
+      "bounds": [-5, -6, 5, -6],
+      "block": "minecraft:polished_blackstone"
+    },
+    {
+      "bounds": [-5, 6, 5, 6],
+      "block": "minecraft:polished_blackstone"
+    }
+  ],
+  "hazards": [
+    {
+      "type": "conduit",
+      "pos": [-5, 5],
+      "dir": "north"
+    },
+    {
+      "type": "conduit",
+      "pos": [5, 5],
+      "dir": "north"
+    },
+    {"type": "relay", "pos": [7, 6], "dir": "north"}
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "school": "decay",
+  "classes": [
+    "sword"
+  ],
+  "slot": "special",
+  "icon": "minecraft:wither_rose",
+  "rules": [
+    {
+      "event": "guard",
+      "conditions": [
+        {
+          "type": "cooldown",
+          "seconds": 3
+        }
+      ],
+      "effects": [
+        {
+          "type": "pull",
+          "at": "self",
+          "radius": 4,
+          "strength": 0.9
+        }
+      ]
+    }
+  ]
+}

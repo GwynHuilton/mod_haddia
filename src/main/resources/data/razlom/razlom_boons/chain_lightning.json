@@ -1,0 +1,20 @@
+{
+  "school": "storm",
+  "slot": "special",
+  "icon": "minecraft:lightning_rod",
+  "rules": [
+    {
+      "event": "special",
+      "conditions": [],
+      "effects": [
+        {
+          "type": "lightning",
+          "damage": 6,
+          "chain": 3,
+          "chain_radius": 5,
+          "chain_multiplier": 0.7
+        }
+      ]
+    }
+  ]
+}

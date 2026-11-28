@@ -1,0 +1,121 @@
+{
+  "type": "boss",
+  "theme": "necropolis",
+  "size": 31,
+  "wall_height": 8,
+  "start": false,
+  "mirror": false,
+  "floor": "minecraft:deepslate_tiles",
+  "floor_accent": "minecraft:cracked_deepslate_tiles",
+  "wall": "minecraft:polished_blackstone_bricks",
+  "light": "minecraft:sea_lantern",
+  "pillar": "minecraft:polished_basalt",
+  "pillar_height": 2,
+  "entry": [0, 13],
+  "doors": [
+    [0, -15]
+  ],
+  "spawns": [
+    [0, -5]
+  ],
+  "arches": [
+    [-15, -6],
+    [15, -6]
+  ],
+  "walls": [
+    {
+      "bounds": [-7, -2, -7, 3],
+      "height": 3,
+      "block": "minecraft:polished_deepslate"
+    },
+    {
+      "bounds": [7, -2, 7, 3],
+      "height": 3,
+      "block": "minecraft:polished_deepslate"
+    },
+    {
+      "bounds": [-9, -9, -7, -9],
+      "height": 2,
+      "block": "minecraft:polished_deepslate"
+    },
+    {
+      "bounds": [7, -9, 9, -9],
+      "height": 2,
+      "block": "minecraft:polished_deepslate"
+    }
+  ],
+  "hazards": [
+    {
+      "type": "bell",
+      "pos": [-10, 7],
+      "dir": "east"
+    },
+    {
+      "type": "bell",
+      "pos": [10, -6],
+      "dir": "south"
+    },
+    {
+      "type": "conduit",
+      "pos": [-4, 4],
+      "dir": "north"
+    },
+    {
+      "type": "conduit",
+      "pos": [4, 4],
+      "dir": "north"
+    }
+  ],
+  "decor": [
+    {
+      "model": "erasure_altar",
+      "pos": [-6, -13],
+      "facing": "south"
+    },
+    {
+      "model": "erasure_altar",
+      "pos": [6, -13],
+      "facing": "south"
+    },
+    {
+      "model": "brazier",
+      "pos": [-5, 11],
+      "facing": "south"
+    },
+    {
+      "model": "brazier",
+      "pos": [5, 11],
+      "facing": "south"
+    }
+  ],
+  "floor_marks": [
+    {
+      "bounds": [-6, 5, 6, 5],
+      "block": "minecraft:waxed_oxidized_cut_copper"
+    },
+    {
+      "bounds": [-6, -8, 6, -8],
+      "block": "minecraft:waxed_oxidized_cut_copper"
+    },
+    {
+      "bounds": [-6, -8, -6, 5],
+      "block": "minecraft:waxed_oxidized_cut_copper"
+    },
+    {
+      "bounds": [6, -8, 6, 5],
+      "block": "minecraft:waxed_oxidized_cut_copper"
+    }
+  ],
+  "encounter": [
+    {
+      "pattern": "plain",
+      "enemies": {
+        "name_keeper": 1
+      }
+    }
+  ],
+  "next": [
+    "razlom:foundry",
+    "razlom:foundry_reverse"
+  ]
+}

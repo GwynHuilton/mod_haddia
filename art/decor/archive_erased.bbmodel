@@ -1,0 +1,640 @@
+{
+  "meta": {
+    "format_version": "4.10",
+    "model_format": "free",
+    "box_uv": false
+  },
+  "name": "archive_erased",
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "name": "Basalt surround",
+      "type": "cube",
+      "from": [
+        -6,
+        2,
+        -8
+      ],
+      "to": [
+        6,
+        14,
+        -6
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        }
+      },
+      "uuid": "057a8498-43b9-556d-93e4-448f6de13da3"
+    },
+    {
+      "name": "Inscription plate",
+      "type": "cube",
+      "from": [
+        -5,
+        3,
+        -6
+      ],
+      "to": [
+        5,
+        13,
+        -5
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 2
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 2
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 2
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 2
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 2
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 2
+        }
+      },
+      "uuid": "5cd42976-d4e8-596e-ad05-13548a2252b5"
+    },
+    {
+      "name": "Upper rivet rail",
+      "type": "cube",
+      "from": [
+        -5,
+        12,
+        -5
+      ],
+      "to": [
+        5,
+        13,
+        -4
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 3
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 3
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 3
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 3
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 3
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 3
+        }
+      },
+      "uuid": "f0749989-453f-51dc-8bcf-229dca7f0da6"
+    },
+    {
+      "name": "Lower rivet rail",
+      "type": "cube",
+      "from": [
+        -5,
+        3,
+        -5
+      ],
+      "to": [
+        5,
+        4,
+        -4
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 3
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 3
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 3
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 3
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 3
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 3
+        }
+      },
+      "uuid": "7a2f48a2-c84d-5236-bc00-9f58b8e57e99"
+    },
+    {
+      "name": "Abraded metal",
+      "type": "cube",
+      "from": [
+        -4,
+        7,
+        -5
+      ],
+      "to": [
+        3,
+        8,
+        -4.6
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        }
+      },
+      "uuid": "515c6624-7dc2-5a0b-9ffe-287d9393b12d"
+    },
+    {
+      "name": "Abraded metal",
+      "type": "cube",
+      "from": [
+        -3,
+        6,
+        -5
+      ],
+      "to": [
+        4,
+        7,
+        -4.6
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        }
+      },
+      "uuid": "7e71ff3d-9b99-5d2b-bb1b-97519cf064f9"
+    },
+    {
+      "name": "Abraded metal",
+      "type": "cube",
+      "from": [
+        -2,
+        5,
+        -5
+      ],
+      "to": [
+        5,
+        6,
+        -4.6
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        }
+      },
+      "uuid": "b9d30d0d-0367-5dc8-aa38-f039b93dfc01"
+    }
+  ],
+  "outliner": [
+    {
+      "name": "stone",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "children": [
+        "057a8498-43b9-556d-93e4-448f6de13da3",
+        "5cd42976-d4e8-596e-ad05-13548a2252b5",
+        "f0749989-453f-51dc-8bcf-229dca7f0da6",
+        "7a2f48a2-c84d-5236-bc00-9f58b8e57e99",
+        "515c6624-7dc2-5a0b-9ffe-287d9393b12d",
+        "7e71ff3d-9b99-5d2b-bb1b-97519cf064f9",
+        "b9d30d0d-0367-5dc8-aa38-f039b93dfc01"
+      ],
+      "uuid": "66caa8c4-b57e-5b80-bf11-dc30d8a0fcd1"
+    }
+  ],
+  "textures": [
+    {
+      "name": "basalt.png",
+      "id": "basalt",
+      "uuid": "2be6c76c-d71b-521b-b45a-dd32f032b554",
+      "uv_width": 16,
+      "uv_height": 16,
+      "width": 16,
+      "height": 16,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAABaklEQVR4nC3SB5KCQBAF0LnEmjAAoiiYSG66/732Ub1Vw1SH/3+HId3abvGRNddnkZ9Xy52zXGzPp3a92jPKoq7Pt0t951bH6/XySKeqAX0+xrZ5yb2eEwmu4LG8sIf+i8vgoiXa7+kXG5oeA9Q9Dt8QDATCATvsq+S73/ru9XZEKXGBEB73oe8+4WhpRJ/ZJk86cXQJNI0/aNGkNFcFfExCDmby8UXJB4EqDoMKeaUMRpTiPMM2K0CNFQshDBpdOWxQBZExIZM9CtEWoiTkRua6jStFzq3aZn1I5kCVdvRGVYIk2xHMD6eYRzV7S14NQVSaNjFRtFiRIlFNKan/lujFxEI4lNjGsJZQjQXahMj80nIqcAxjjziR4zK4KnCV2m3LBBE/UiwxtJWiCqRbReL5TTITaMehJx0IqgbQjDt2GFrzDHjRugoQ6rLjd3BE2DAMAKXmGbydWopasV/LsqmytcT1uiEUf8cfg7+AJNITDMoAAAAASUVORK5CYII=",
+      "internal": true,
+      "mode": "bitmap"
+    },
+    {
+      "name": "blackstone.png",
+      "id": "blackstone",
+      "uuid": "2c45fbf0-593d-53d9-a052-ddbadc7e07d5",
+      "uv_width": 16,
+      "uv_height": 16,
+      "width": 16,
+      "height": 16,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAABY0lEQVR4nEXSh44CMQwE0HzPFWDpsLBL7+X+/2vuoTlxUmQ5tmc8dlLq0WwxnrPtbDnqDqb98Xa53jUbZzmpV/OGHfeGk2rkDL6rInFc7+/HK2ffbm+HC3veHufD6c/lIQivQJzFWKBx6HDdn5/n+2axUvc43URgROAFIWHYUn12iXHAUhewnigFdUiEchSFLKF13R5WO9ycwKQVCfLFXfnYi3ZvgD78ZrrQnU+PofXhX3Yn19fQukA7BpVGz6ogXSk6peRponI2mBSDK1KNWB3uKAnSEYcxLv819LDTdyf0bYNks3EOMSJYCCnUZ+uiWkvoQA8n20Qhmw6WVtJRNXvaHFzzLElDwmfLf5LQaOKSzUiIqIsMGFlE/1vyeWwgFdJyUYIiv4NgGERmkCq9j46optbiAGQ/HiRWHWRY/L+Sh8wPDYYvbRhg2XyZ0L+2pANl+cOcPJnHkXPNt+9/9QT57C9M77+c7+F3tgAAAABJRU5ErkJggg==",
+      "internal": true,
+      "mode": "bitmap"
+    },
+    {
+      "name": "patina.png",
+      "id": "patina",
+      "uuid": "40f0db28-725b-5957-9d91-b4e91dc290f3",
+      "uv_width": 16,
+      "uv_height": 16,
+      "width": 16,
+      "height": 16,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAABc0lEQVR4nE3S5W4EMQwE4DxKmZmZGa496jGV+f1/9lu5UitFWWecGY+dTbOt25HS6dJ9eaJ6OXB7OFw8gQwVjsfuzmeaN4P5I4FdarqREyef9Zf69kd7rp235jsFx7Xn2mKvNFW/nqxdEYJsvbeWH+5cTj573z3oxmsDCrJWHisIsXY+O6tPVfvmWzOrAKJKmwGQANkSEKYiIBSeM4IGRKqzLofDBj03rN2vriwEmRHNpOiGMTl7tIEQNEKyLDnSIpEIq+sSSwI0aR70DTQMOKa10C2OVy5S+JFzA6olAYKr9NS04BGMls9+LfEHVSH2aAbZHnMjL9ZwZklRdYwyqiHLCdCoKihWk1D/zUHytHGVHjRmLwf87xOHijoJagLOHNvjBfQdT65aWIphZBXiBehRjbQgxoBJS2C5jZ+9Q19uXyQRtxXVkkUCTitegCvBHyH8gCKNDBFjhnwMOpuSP9lzGLCcEVMSmASQJXLxmzn6keA/xCjjyetcWH0AAAAASUVORK5CYII=",
+      "internal": true,
+      "mode": "bitmap"
+    },
+    {
+      "name": "bronze.png",
+      "id": "bronze",
+      "uuid": "caff653e-d788-559d-be11-cc7671c682e6",
+      "uv_width": 16,
+      "uv_height": 16,
+      "width": 16,
+      "height": 16,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAABgUlEQVR4nEXS2VKVQQwE4HkeEEEF2UXZPAeUVQQUAVGQC3ZZXEA2EUQfmu+vvqAqlZpJ0p1OZsrWyIONWsPF4vPjua7t0aaDySe7r5uPptt+znbyX8cf/Xjbcf6h73Cq9ftM+7c3T4v7yXz37+V+Hubfl/rp+17mfP1pyFU8NbdrNfiyP/FY9Z+VwV/venDwMaWCkA66AQvujbUUfTX6vz7CpM8WnhGQPigpUXf1cSAqKoDQ39WXqm8+DwNrggxMWhwSACO8K1/NoAJZOjhA8ljBqJK1EqazPoW+y6UXRuSzKyaHDxcWYB3Y/QyJ0oCSJD6SMg9DIa7MxosoblE+YGJIR8/0VCBIjMNmvbEaOkV5LKIzukkiA8Y1FNXQuLMQd03UydGAKMsJS67O1cOpzjNnV0mnbR47S3PwcYp2mtAXgizbFV6RLB8xtFFYJNCLgmUSlor8KDrBcFFeAaTxObln3/SYJM8XSdGTbPG3ofMflfKmghdkuHZePfTt8eomdQfuKxevnLkfUAAAAABJRU5ErkJggg==",
+      "internal": true,
+      "mode": "bitmap"
+    },
+    {
+      "name": "bone.png",
+      "id": "bone",
+      "uuid": "b42a731f-2044-5858-9dff-a97b548e2812",
+      "uv_width": 16,
+      "uv_height": 16,
+      "width": 16,
+      "height": 16,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAABeklEQVR4nD3Sh06DMQwE4Dw2IMTee7RQEGLv0ZbSBWXv/Ux8v1whRZFj353PSdLDyeTt4Vhjq/+5OGOvbfRe748UCx1WebXranfo7mi8vtlXXe+53BmsrHWnp7NpqY+LxViymHD3xxOWqszj6ZSkKumEjUBVWbfX8pzgq5Z/O5//bRbsAcVRYiHpKwtENQgQJCTFrb1hwU9jWaubg9HMEtJLadY5ZEC/60thXfK9skDrs5qD1padjNDcHtCdDNy/BzRJIHKWWJ6dZHxOlMkjyJosHBssnAjsSoKkJqupnTxJBEHcmLZiGEsTXrKhTabAKyicgJ6yzpYqYYpir5SihiplRB0QdGdSgG8AMYcImaV4nRhAn2hCFTPsKZGjC9B+Bwd24/rCOgJVRwNoC2qXzzpgxws4uHvQeHKZmA1OK7ZJkG6/tDIQpl05LpSWOH6aXVxa6UwQNGKs8MpJgHDiDgDAdPOFEzGj6A4Uv1LNa/o2yIY2gN2nECD8AYox9oM1woR2AAAAAElFTkSuQmCC",
+      "internal": true,
+      "mode": "bitmap"
+    },
+    {
+      "name": "soul.png",
+      "id": "soul",
+      "uuid": "6fc8fd3a-6df1-5f49-a5dd-cf17ae21fe37",
+      "uv_width": 16,
+      "uv_height": 16,
+      "width": 16,
+      "height": 16,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAABd0lEQVR4nD3SBWoEQAwF0DlOqVJ3t71tqVJ32a5Sd9dj9A2BwjBEfn7yM5MaS/Mjz0fdV5s911vDT4e9N9vNlcX2s9XBh/3+u11uS3UJoO92hyuYFMz+1IQm3k9nvqtDjwcM9YLTXxUGlq7LDXTjb8W2+krid5yvjb4cSzMmP0oM9YyB+z0GYhQAhd86OwEp7bxYZ7ijmz7SXJOYiiuoiWlTa21ZFJmE1jjg5IzHiD56RjaPJIdMgh9TTX2WBcPGTSiAIJukLJrvjL2e0IOVAQ3HQK+VozMbINkaX6kOQpgUGxI9PcocormyWUNDcU4vBLENC4BTppUbDhfFWNAjSt6III4TrWI/oI7ZuPFEbsgUzywXb2fuiDC0CqFwBnNn0TRYkRwfjaZyElGj1f8jRlkeCS7eO/bj0CMIARcUtMEQnL8GeglHAaEiamJRju0BxD/IGuIX8FFGTTxwsMaiROLzMlJ8Zm9u6KbyghAbvT7x4SMFQwzAH/1q1xduFOY3AAAAAElFTkSuQmCC",
+      "internal": true,
+      "mode": "bitmap"
+    }
+  ]
+}

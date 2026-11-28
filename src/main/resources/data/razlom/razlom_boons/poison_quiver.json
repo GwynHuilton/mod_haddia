@@ -1,0 +1,18 @@
+{
+  "school": "poison",
+  "slot": "special",
+  "icon": "minecraft:poisonous_potato",
+  "rules": [
+    {
+      "event": "special",
+      "conditions": [],
+      "effects": [
+        {
+          "type": "poison_cloud",
+          "damage": 1.7,
+          "radius": 2.5
+        }
+      ]
+    }
+  ]
+}

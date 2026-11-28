@@ -1,0 +1,31 @@
+{
+  "school": "storm",
+  "classes": [
+    "archer"
+  ],
+  "slot": "strike",
+  "icon": "minecraft:arrow",
+  "rules": [
+    {
+      "event": "hit",
+      "conditions": [
+        {
+          "type": "min_range",
+          "blocks": 9
+        },
+        {
+          "type": "cooldown",
+          "seconds": 1.1
+        }
+      ],
+      "effects": [
+        {
+          "type": "lightning",
+          "damage": 3.5,
+          "chain": 1,
+          "chain_radius": 5
+        }
+      ]
+    }
+  ]
+}

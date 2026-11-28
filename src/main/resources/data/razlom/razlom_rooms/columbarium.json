@@ -1,0 +1,218 @@
+{
+  "type": "combat",
+  "theme": "columbarium",
+  "mirror": false,
+  "start": false,
+  "size": 33,
+  "wall_height": 8,
+  "floor": "minecraft:deepslate_tiles",
+  "floor_accent": "minecraft:cracked_deepslate_tiles",
+  "wall": "minecraft:deepslate_bricks",
+  "light": "minecraft:polished_deepslate",
+  "pillar": "minecraft:polished_basalt",
+  "pillar_height": 3,
+  "entry": [0, 14],
+  "doors": [
+    [-6, -16],
+    [6, -16]
+  ],
+  "routes": [
+    {
+      "door": 1,
+      "room": "razlom:slag_foundry",
+      "reward": "rare_boon",
+      "depth": 4
+    }
+  ],
+  "next": [
+    "razlom:foundry",
+    "razlom:foundry_reverse"
+  ],
+  "arches": [
+    [-16, 8],
+    [16, 8],
+    [-16, -5],
+    [16, -5]
+  ],
+  "walls": [
+    {
+      "bounds": [-11, -9, -11, -6],
+      "height": 4,
+      "block": "minecraft:polished_deepslate",
+      "style": "rack"
+    },
+    {
+      "bounds": [-11, -4, -11, -1],
+      "height": 4,
+      "block": "minecraft:polished_deepslate",
+      "style": "rack"
+    },
+    {
+      "bounds": [-11, 1, -11, 4],
+      "height": 4,
+      "block": "minecraft:polished_deepslate",
+      "style": "rack"
+    },
+    {
+      "bounds": [-6, -8, -6, -5],
+      "height": 4,
+      "block": "minecraft:polished_deepslate",
+      "style": "rack"
+    },
+    {
+      "bounds": [-6, -3, -6, 0],
+      "height": 4,
+      "block": "minecraft:polished_deepslate",
+      "style": "rack"
+    },
+    {
+      "bounds": [-6, 2, -6, 5],
+      "height": 4,
+      "block": "minecraft:polished_deepslate",
+      "style": "rack"
+    },
+    {
+      "bounds": [6, -8, 6, -5],
+      "height": 4,
+      "block": "minecraft:polished_deepslate",
+      "style": "rack"
+    },
+    {
+      "bounds": [6, -3, 6, 0],
+      "height": 4,
+      "block": "minecraft:polished_deepslate",
+      "style": "rack"
+    },
+    {
+      "bounds": [6, 2, 6, 5],
+      "height": 4,
+      "block": "minecraft:polished_deepslate",
+      "style": "rack"
+    },
+    {
+      "bounds": [11, -7, 11, -4],
+      "height": 4,
+      "block": "minecraft:polished_deepslate",
+      "style": "rack"
+    },
+    {
+      "bounds": [11, -2, 11, 1],
+      "height": 4,
+      "block": "minecraft:polished_deepslate",
+      "style": "rack"
+    },
+    {
+      "bounds": [11, 3, 11, 6],
+      "height": 4,
+      "block": "minecraft:polished_deepslate",
+      "style": "rack"
+    }
+  ],
+  "spawns": [
+    [-13, 10],
+    [13, 10],
+    [-3, 11],
+    [2, 11],
+    [-8, 7],
+    [8, 7],
+    [-8, 1],
+    [8, 1],
+    [-4, -7],
+    [4, -7],
+    [-8, -11],
+    [8, -11],
+    [-3, -8],
+    [3, -7],
+    [-13, -1],
+    [13, -1]
+  ],
+  "hazards": [
+    {
+      "type": "urn",
+      "pos": [-8, -7]
+    },
+    {
+      "type": "urn",
+      "pos": [12, -9]
+    },
+    {
+      "type": "urn",
+      "pos": [-8, -2]
+    },
+    {
+      "type": "urn",
+      "pos": [8, -2]
+    },
+    {
+      "type": "urn",
+      "pos": [-8, 4]
+    },
+    {
+      "type": "urn",
+      "pos": [8, 4]
+    },
+    {
+      "type": "pillar",
+      "pos": [0, 3]
+    },
+    {
+      "type": "pillar",
+      "pos": [0, -4]
+    },
+    {
+      "type": "conduit",
+      "pos": [-4, 6],
+      "dir": "north"
+    },
+    {
+      "type": "conduit",
+      "pos": [4, 6],
+      "dir": "north"
+    }
+  ],
+  "encounter": [
+    {"pattern": "pincer", "enemies": {"imp": 2, "urn_bearer": 1}},
+    {"pattern": "flank_hunt", "enemies": {"imp": 2, "mage": 1, "frost_archer": 1}},
+    {"pattern": "flank_hunt", "enemies": {"imp": 2, "elite_founder": 1, "niche_keeper": 1}}
+  ],
+  "decor": [
+    {
+      "model": "brazier",
+      "pos": [-5, 13],
+      "facing": "south"
+    },
+    {
+      "model": "brazier",
+      "pos": [5, 13],
+      "facing": "south"
+    },
+    {
+      "model": "brazier",
+      "pos": [-9, -14],
+      "facing": "south"
+    },
+    {
+      "model": "brazier",
+      "pos": [9, -14],
+      "facing": "south"
+    }
+  ],
+  "floor_marks": [
+    {
+      "bounds": [-9, -10, -9, 9],
+      "block": "minecraft:polished_blackstone"
+    },
+    {
+      "bounds": [9, -10, 9, 9],
+      "block": "minecraft:polished_blackstone"
+    },
+    {
+      "bounds": [-4, 3, 4, 3],
+      "block": "minecraft:waxed_weathered_cut_copper"
+    },
+    {
+      "bounds": [-4, -4, 4, -4],
+      "block": "minecraft:waxed_weathered_cut_copper"
+    }
+  ]
+}

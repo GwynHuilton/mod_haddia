@@ -1,0 +1,22 @@
+{
+  "school": "soul",
+  "slot": "passive",
+  "icon": "minecraft:iron_axe",
+  "rules": [
+    {
+      "event": "outgoing",
+      "conditions": [
+        {
+          "type": "target_health_below",
+          "fraction": 0.3
+        }
+      ],
+      "effects": [
+        {
+          "type": "damage_mult",
+          "mult": 1.5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "school": "flame",
+  "slot": "passive",
+  "icon": "minecraft:flint_and_steel",
+  "rules": [
+    {
+      "event": "hit",
+      "conditions": [
+        {
+          "type": "chance",
+          "p": 0.25
+        }
+      ],
+      "effects": [
+        {
+          "type": "add_burn",
+          "stacks": 2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "tested_obb_pairs": 86961,
+  "pose_samples": 707,
+  "issues": [],
+  "scope": "crusher versus chest/head, shutters versus core, opposing crusher teeth; structural joints and armor seams intentionally overlap"
+}

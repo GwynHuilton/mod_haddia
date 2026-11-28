@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.razlom.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["ContainerLabelMixin", "AdvancementsTitleMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

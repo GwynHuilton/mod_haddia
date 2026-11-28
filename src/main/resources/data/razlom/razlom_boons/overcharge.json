@@ -1,0 +1,26 @@
+{
+  "school": "storm",
+  "slot": "passive",
+  "icon": "minecraft:glowstone_dust",
+  "rules": [
+    {
+      "event": "outgoing",
+      "conditions": [
+        {
+          "type": "damage_kind",
+          "is": "lightning"
+        },
+        {
+          "type": "target_health_below",
+          "fraction": 0.5
+        }
+      ],
+      "effects": [
+        {
+          "type": "damage_mult",
+          "mult": 1.5
+        }
+      ]
+    }
+  ]
+}

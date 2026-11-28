@@ -1,0 +1,23 @@
+{
+  "school": "light",
+  "slot": "strike",
+  "icon": "minecraft:glowstone_dust",
+  "rules": [
+    {
+      "event": "hit",
+      "conditions": [
+        {
+          "type": "every_nth",
+          "n": 3
+        }
+      ],
+      "effects": [
+        {
+          "type": "lightning",
+          "damage": 3,
+          "chain": 1
+        }
+      ]
+    }
+  ]
+}

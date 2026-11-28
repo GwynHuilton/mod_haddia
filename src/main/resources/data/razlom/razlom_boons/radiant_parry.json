@@ -1,0 +1,25 @@
+{
+  "school": "light",
+  "classes": [
+    "sword"
+  ],
+  "slot": "special",
+  "icon": "minecraft:glowstone_dust",
+  "rules": [
+    {
+      "event": "guard",
+      "conditions": [
+        {
+          "type": "cooldown",
+          "seconds": 2.5
+        }
+      ],
+      "effects": [
+        {
+          "type": "lightning",
+          "damage": 4
+        }
+      ]
+    }
+  ]
+}

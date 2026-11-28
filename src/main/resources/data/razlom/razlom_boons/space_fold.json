@@ -1,0 +1,22 @@
+{
+  "school": "space",
+  "slot": "special",
+  "icon": "minecraft:ender_pearl",
+  "rules": [
+    {
+      "event": "special",
+      "conditions": [
+        {
+          "type": "cooldown",
+          "seconds": 0.8
+        }
+      ],
+      "effects": [
+        {
+          "type": "space_portal",
+          "strength": 1
+        }
+      ]
+    }
+  ]
+}

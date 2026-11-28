@@ -1,0 +1,24 @@
+{
+  "school": "flame",
+  "slot": "passive",
+  "icon": "minecraft:magma_cream",
+  "rules": [
+    {
+      "event": "kill",
+      "conditions": [
+        {
+          "type": "target_burn_at_least",
+          "n": 2
+        }
+      ],
+      "effects": [
+        {
+          "type": "explode",
+          "damage": 6,
+          "radius": 2.5,
+          "burn": 1
+        }
+      ]
+    }
+  ]
+}

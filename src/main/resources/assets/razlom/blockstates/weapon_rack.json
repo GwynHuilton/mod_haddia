@@ -1,0 +1,6 @@
+{"variants": {
+  "facing=north": {"model": "razlom:block/weapon_rack"},
+  "facing=east": {"model": "razlom:block/weapon_rack", "y": 90},
+  "facing=south": {"model": "razlom:block/weapon_rack", "y": 180},
+  "facing=west": {"model": "razlom:block/weapon_rack", "y": 270}
+}}

@@ -1,0 +1,26 @@
+{
+  "school": "light",
+  "slot": "special",
+  "icon": "minecraft:gold_ingot",
+  "classes": [
+    "sword"
+  ],
+  "rules": [
+    {
+      "event": "guard",
+      "conditions": [
+        {
+          "type": "cooldown",
+          "seconds": 4
+        }
+      ],
+      "effects": [
+        {
+          "type": "shield",
+          "amount": 2,
+          "max": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "school": "void",
+  "slot": "strike",
+  "icon": "minecraft:amethyst_shard",
+  "weapon": "binding_staff",
+  "rules": [
+    {
+      "event": "strike",
+      "conditions": [
+        {
+          "type": "cooldown",
+          "seconds": 3
+        }
+      ],
+      "effects": [
+        {
+          "type": "pull",
+          "at": "target",
+          "radius": 3.4,
+          "strength": 0.65
+        }
+      ]
+    }
+  ]
+}

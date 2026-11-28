@@ -1,0 +1,20 @@
+{
+  "school": "flame",
+  "slot": "dash",
+  "icon": "minecraft:tnt",
+  "rules": [
+    {
+      "event": "dash",
+      "conditions": [],
+      "effects": [
+        {
+          "type": "explode",
+          "damage": 4,
+          "radius": 2.5,
+          "burn": 2,
+          "at": "self"
+        }
+      ]
+    }
+  ]
+}

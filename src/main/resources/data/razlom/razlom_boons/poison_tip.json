@@ -1,0 +1,17 @@
+{
+  "school": "poison",
+  "slot": "strike",
+  "icon": "minecraft:spider_eye",
+  "rules": [
+    {
+      "event": "hit",
+      "conditions": [],
+      "effects": [
+        {
+          "type": "poison_cloud",
+          "damage": 1.2
+        }
+      ]
+    }
+  ]
+}

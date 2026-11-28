@@ -1,0 +1,27 @@
+{
+  "school": "storm",
+  "slot": "strike",
+  "icon": "minecraft:spyglass",
+  "weapon": "long_bow",
+  "rules": [
+    {
+      "event": "outgoing",
+      "conditions": [
+        {
+          "type": "damage_kind",
+          "is": "strike,dash_strike"
+        },
+        {
+          "type": "min_range",
+          "blocks": 14
+        }
+      ],
+      "effects": [
+        {
+          "type": "damage_mult",
+          "mult": 1.3
+        }
+      ]
+    }
+  ]
+}

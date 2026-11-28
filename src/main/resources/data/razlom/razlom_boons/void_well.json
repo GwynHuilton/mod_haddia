@@ -1,0 +1,22 @@
+{
+  "school": "void",
+  "slot": "special",
+  "icon": "minecraft:obsidian",
+  "rules": [
+    {
+      "event": "special",
+      "conditions": [
+        {
+          "type": "cooldown",
+          "seconds": 1
+        }
+      ],
+      "effects": [
+        {
+          "type": "void_field",
+          "strength": 1
+        }
+      ]
+    }
+  ]
+}

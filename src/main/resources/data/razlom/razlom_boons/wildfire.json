@@ -1,0 +1,22 @@
+{
+  "school": "flame",
+  "slot": "passive",
+  "icon": "minecraft:campfire",
+  "rules": [
+    {
+      "event": "kill",
+      "conditions": [
+        {
+          "type": "target_burning"
+        }
+      ],
+      "effects": [
+        {
+          "type": "spread_burn",
+          "radius": 4,
+          "fraction": 0.5
+        }
+      ]
+    }
+  ]
+}

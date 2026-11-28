@@ -1,0 +1,6 @@
+{"variants": {
+  "facing=north": {"model": "razlom:block/forge_altar"},
+  "facing=east": {"model": "razlom:block/forge_altar", "y": 90},
+  "facing=south": {"model": "razlom:block/forge_altar", "y": 180},
+  "facing=west": {"model": "razlom:block/forge_altar", "y": 270}
+}}

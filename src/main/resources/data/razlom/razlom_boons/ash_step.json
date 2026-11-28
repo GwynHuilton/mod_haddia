@@ -1,0 +1,6 @@
+{
+  "school": "flame", "slot": "dash", "icon": "minecraft:campfire",
+  "rules": [
+    {"event": "dash", "effects": [{"type": "fire_trail", "duration": 2.0, "stacks": 1, "width": 1.0, "interval": 0.5}]}
+  ]
+}

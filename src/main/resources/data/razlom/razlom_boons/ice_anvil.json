@@ -1,0 +1,26 @@
+{
+  "school": "frost",
+  "classes": [
+    "hammer"
+  ],
+  "slot": "strike",
+  "icon": "minecraft:packed_ice",
+  "rules": [
+    {
+      "event": "finisher",
+      "conditions": [],
+      "effects": [
+        {
+          "type": "pull",
+          "at": "self",
+          "radius": 4,
+          "strength": 0.75
+        },
+        {
+          "type": "frost",
+          "ticks": 45
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "RAZLOM_HAMMER",
+      "constructor": "(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {
+        "class": "com/razlom/client/anim/HammerClientExtensions",
+        "field": "ARM_POSE_PARAMS"
+      }
+    }
+  ]
+}

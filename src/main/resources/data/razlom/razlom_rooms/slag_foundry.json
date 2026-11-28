@@ -1,0 +1,158 @@
+{
+  "type": "boss",
+  "theme": "foundry_hall",
+  "mirror": false,
+  "start": false,
+  "next": [
+    "razlom:foundry_yard"
+  ],
+  "size": 37,
+  "wall_height": 10,
+  "floor": "minecraft:polished_blackstone_bricks",
+  "floor_accent": "minecraft:cracked_polished_blackstone_bricks",
+  "wall": "minecraft:blackstone",
+  "light": "minecraft:shroomlight",
+  "pillar": "minecraft:polished_basalt",
+  "pillar_height": 2,
+  "pillars": [
+    [-10, -5],
+    [-10, -4],
+    [-10, -3],
+    [-10, -2],
+    [-10, 4],
+    [-10, 5],
+    [-10, 6],
+    [-10, 7],
+    [10, -5],
+    [10, -4],
+    [10, -3],
+    [10, -2],
+    [10, 4],
+    [10, 5],
+    [10, 6],
+    [10, 7],
+    [-11, 7],
+    [11, 7]
+  ],
+  "entry": [0, 16],
+  "doors": [
+    [-9, -18],
+    [9, -18]
+  ],
+  "arches": [
+    [-18, -8],
+    [18, 2]
+  ],
+  "spawns": [
+    [0, -4]
+  ],
+  "hazards": [
+    {
+      "type": "slag",
+      "pos": [-11, 7],
+      "dir": "north"
+    },
+    {
+      "type": "slag",
+      "pos": [11, -6],
+      "dir": "south"
+    },
+    {
+      "type": "valve",
+      "pos": [-6, 10],
+      "dir": "north"
+    },
+    {
+      "type": "valve",
+      "pos": [6, -12],
+      "dir": "south"
+    },
+    {"type":"valve", "pos":[-6,-12], "dir":"south"},
+    {"type":"valve", "pos":[6,10], "dir":"north"},
+    {"type": "conduit", "pos": [-11, 10], "dir": "east"}
+  ],
+  "encounter": [
+    {
+      "pattern": "plain",
+      "enemies": {
+        "slag_grabber": 1
+      }
+    }
+  ],
+  "decor": [
+    {
+      "model": "casting_mold",
+      "pos": [0, -15],
+      "facing": "south"
+    },
+    {
+      "model": "brazier",
+      "pos": [-4, -16],
+      "facing": "south"
+    },
+    {
+      "model": "brazier",
+      "pos": [4, -16],
+      "facing": "south"
+    },
+    {
+      "model": "brazier",
+      "pos": [-5, 15],
+      "facing": "south"
+    },
+    {
+      "model": "brazier",
+      "pos": [5, 15],
+      "facing": "south"
+    }
+  ],
+  "side_drains": true,
+  "walls": [
+    {
+      "bounds": [-14, -8, -14, -5],
+      "height": 3,
+      "block": "minecraft:polished_basalt"
+    },
+    {
+      "bounds": [14, 5, 14, 8],
+      "height": 3,
+      "block": "minecraft:polished_basalt"
+    },
+    {
+      "bounds": [-9, 9, -8, 9],
+      "height": 2,
+      "block": "minecraft:polished_basalt"
+    },
+    {
+      "bounds": [8, 9, 9, 9],
+      "height": 2,
+      "block": "minecraft:polished_basalt"
+    }
+  ],
+  "floor_marks": [
+    {
+      "bounds": [-16, -14, -16, 13],
+      "block": "minecraft:polished_deepslate"
+    },
+    {
+      "bounds": [16, -14, 16, 13],
+      "block": "minecraft:polished_deepslate"
+    },
+    {
+      "bounds": [-7, -11, 7, -11],
+      "block": "minecraft:chiseled_polished_blackstone"
+    },
+    {
+      "bounds": [-7, 8, 7, 8],
+      "block": "minecraft:chiseled_polished_blackstone"
+    },
+    {
+      "bounds": [-7, -11, -7, 8],
+      "block": "minecraft:chiseled_polished_blackstone"
+    },
+    {
+      "bounds": [7, -11, 7, 8],
+      "block": "minecraft:chiseled_polished_blackstone"
+    }
+  ]
+}

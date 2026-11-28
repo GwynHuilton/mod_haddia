@@ -1,0 +1,22 @@
+{
+  "school": "storm",
+  "slot": "strike",
+  "icon": "minecraft:copper_ingot",
+  "rules": [
+    {
+      "event": "hit",
+      "conditions": [
+        {
+          "type": "every_nth",
+          "n": 4
+        }
+      ],
+      "effects": [
+        {
+          "type": "lightning",
+          "damage": 8
+        }
+      ]
+    }
+  ]
+}

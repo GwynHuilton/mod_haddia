@@ -1,0 +1,25 @@
+{
+  "school": "summon",
+  "slot": "strike",
+  "icon": "minecraft:bone_meal",
+  "classes": [
+    "mage"
+  ],
+  "rules": [
+    {
+      "event": "ally_hit",
+      "conditions": [
+        {
+          "type": "cooldown",
+          "seconds": 2
+        }
+      ],
+      "effects": [
+        {
+          "type": "frost",
+          "ticks": 35
+        }
+      ]
+    }
+  ]
+}

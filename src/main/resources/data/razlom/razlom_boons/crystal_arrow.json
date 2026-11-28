@@ -1,0 +1,29 @@
+{
+  "school": "frost",
+  "slot": "strike",
+  "icon": "minecraft:blue_ice",
+  "classes": [
+    "archer"
+  ],
+  "rules": [
+    {
+      "event": "hit",
+      "conditions": [
+        {
+          "type": "min_range",
+          "blocks": 6
+        },
+        {
+          "type": "cooldown",
+          "seconds": 2
+        }
+      ],
+      "effects": [
+        {
+          "type": "frost",
+          "ticks": 48
+        }
+      ]
+    }
+  ]
+}

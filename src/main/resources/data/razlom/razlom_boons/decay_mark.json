@@ -1,0 +1,26 @@
+{
+  "school": "decay",
+  "slot": "strike",
+  "icon": "minecraft:wither_rose",
+  "rules": [
+    {
+      "event": "outgoing",
+      "conditions": [
+        {
+          "type": "damage_kind",
+          "is": "strike,dash_strike"
+        },
+        {
+          "type": "target_health_below",
+          "fraction": 0.55
+        }
+      ],
+      "effects": [
+        {
+          "type": "damage_mult",
+          "mult": 1.34
+        }
+      ]
+    }
+  ]
+}

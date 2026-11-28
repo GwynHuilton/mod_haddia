@@ -1,0 +1,6 @@
+{
+  "school": "storm", "slot": "passive", "icon": "minecraft:feather",
+  "rules": [
+    {"event": "kill", "effects": [{"type": "restore_dash", "amount": 1}]}
+  ]
+}

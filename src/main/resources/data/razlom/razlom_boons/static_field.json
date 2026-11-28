@@ -1,0 +1,21 @@
+{
+  "school": "storm",
+  "slot": "passive",
+  "icon": "minecraft:redstone",
+  "rules": [
+    {
+      "event": "outgoing",
+      "conditions": [
+        {
+          "type": "target_charged"
+        }
+      ],
+      "effects": [
+        {
+          "type": "damage_mult",
+          "mult": 1.2
+        }
+      ]
+    }
+  ]
+}

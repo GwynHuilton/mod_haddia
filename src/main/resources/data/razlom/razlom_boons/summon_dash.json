@@ -1,0 +1,21 @@
+{
+  "school": "summon",
+  "slot": "dash",
+  "icon": "minecraft:wolf_armor",
+  "rules": [
+    {
+      "event": "dash",
+      "conditions": [
+        {
+          "type": "cooldown",
+          "seconds": 5
+        }
+      ],
+      "effects": [
+        {
+          "type": "call_ally"
+        }
+      ]
+    }
+  ]
+}

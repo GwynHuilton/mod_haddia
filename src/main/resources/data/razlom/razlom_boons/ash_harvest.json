@@ -1,0 +1,22 @@
+{
+  "school": "flame",
+  "slot": "passive",
+  "icon": "minecraft:glistering_melon_slice",
+  "rules": [
+    {
+      "event": "kill",
+      "conditions": [
+        {
+          "type": "chance",
+          "p": 0.5
+        }
+      ],
+      "effects": [
+        {
+          "type": "heal",
+          "amount": 2
+        }
+      ]
+    }
+  ]
+}

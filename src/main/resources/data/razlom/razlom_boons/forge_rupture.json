@@ -1,0 +1,23 @@
+{
+  "school": "flame",
+  "classes": [
+    "hammer"
+  ],
+  "slot": "strike",
+  "icon": "minecraft:magma_cream",
+  "rules": [
+    {
+      "event": "finisher",
+      "conditions": [],
+      "effects": [
+        {
+          "type": "explode",
+          "damage": 4,
+          "radius": 3.2,
+          "burn": 1,
+          "at": "self"
+        }
+      ]
+    }
+  ]
+}

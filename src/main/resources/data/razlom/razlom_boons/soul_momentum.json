@@ -1,0 +1,23 @@
+{
+  "school": "soul",
+  "slot": "strike",
+  "icon": "minecraft:soul_torch",
+  "weapon": "light_hammer",
+  "rules": [
+    {
+      "event": "finisher",
+      "conditions": [
+        {
+          "type": "cooldown",
+          "seconds": 3
+        }
+      ],
+      "effects": [
+        {
+          "type": "restore_dash",
+          "amount": 1
+        }
+      ]
+    }
+  ]
+}

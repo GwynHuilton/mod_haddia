@@ -1,0 +1,93 @@
+name: Build and release Razlom
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: razlom-build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      jar_name: ${{ steps.version.outputs.jar_name }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: temurin
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Check the version
+        id: version
+        shell: bash
+        run: |
+          version=$(sed -n 's/^mod_version=//p' gradle.properties)
+          if [[ -z "$version" ]]; then
+            echo "mod_version is missing from gradle.properties" >&2
+            exit 1
+          fi
+          if [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "Expected tag v$version, got $GITHUB_REF_NAME" >&2
+            exit 1
+          fi
+          echo "jar_name=razlom-$version.jar" >> "$GITHUB_OUTPUT"
+
+      - name: Build and run GameTest
+        run: ./gradlew --no-daemon build runGameTestServer
+
+      - name: Check the mod JAR
+        env:
+          JAR_NAME: ${{ steps.version.outputs.jar_name }}
+        run: test -s "build/libs/$JAR_NAME"
+
+      - name: Pass the mod JAR to the release job
+        if: github.ref_type == 'tag'
+        uses: actions/upload-artifact@v4
+        with:
+          name: razlom-release-jar
+          path: build/libs/${{ steps.version.outputs.jar_name }}
+          if-no-files-found: error
+          retention-days: 1
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download the mod JAR
+        uses: actions/download-artifact@v4
+        with:
+          name: razlom-release-jar
+
+      - name: Publish the JAR in Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          JAR_NAME: ${{ needs.build.outputs.jar_name }}
+        shell: bash
+        run: |
+          if assets=$(gh release view "$GITHUB_REF_NAME" --json assets --jq '.assets[].name'); then
+            if ! grep -Fxq "$JAR_NAME" <<< "$assets"; then
+              gh release upload "$GITHUB_REF_NAME" "$JAR_NAME"
+            fi
+          else
+            gh release create "$GITHUB_REF_NAME" "$JAR_NAME" --verify-tag --generate-notes --title "Разлом ${GITHUB_REF_NAME#v}"
+          fi
