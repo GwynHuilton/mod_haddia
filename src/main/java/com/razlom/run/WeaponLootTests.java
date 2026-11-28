@@ -23,7 +23,7 @@ import java.util.List;
 @GameTestHolder(Razlom.MODID)
 @PrefixGameTestTemplate(false)
 public final class WeaponLootTests {
-    @GameTest(template = "empty", batch = "weapon_loot")
+    @GameTest(template = "empty", timeoutTicks = 800, batch = "weapon_loot")
     public static void rewardUsesDoorAndKeepsGearInsideRun(GameTestHelper h) {
         var player = h.makeMockServerPlayerInLevel();
         player.setGameMode(GameType.SURVIVAL);

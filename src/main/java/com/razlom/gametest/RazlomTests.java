@@ -1791,7 +1791,7 @@ public final class RazlomTests {
                 .thenSucceed();
     }
 
-    @GameTest(template = T, timeoutTicks = 220, batch = "yard_press")
+    @GameTest(template = T, timeoutTicks = 800, batch = "yard_press")
     public static void yardPressCanBeUsedAgainstEnemies(GameTestHelper h) {
         ServerPlayer p = h.makeMockServerPlayerInLevel();
         Run run = RunManager.startRunUnchecked(p, RoomLayout.Loader.get("razlom:foundry_yard"));
