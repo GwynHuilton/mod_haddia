@@ -82,6 +82,38 @@ public final class ClientEvents {
         if (p != null && ClientState.inRun && p.isSprinting()) p.setSprinting(false);
     }
 
+    private static int cryptPreviewTick;
+
+    @SubscribeEvent
+    public static void captureCryptPreview(ClientTickEvent.Post event) {
+        var mc = Minecraft.getInstance();
+        var server = mc.getSingleplayerServer();
+        if (!ClientState.inRun || server == null || mc.player == null || mc.screen != null) return;
+        mc.options.hideGui = true;
+        int tick = ++cryptPreviewTick;
+        if (tick == 45) takePreview("crypt-entry.png", mc, false);
+        if (tick == 55 || tick == 115) {
+            var uuid = mc.player.getUUID();
+            server.execute(() -> {
+                var player = server.getPlayerList().getPlayer(uuid);
+                var run = player == null ? null : com.razlom.run.RunManager.get(player);
+                if (run == null) return;
+                int x = tick == 55 ? 4 : 6;
+                int z = tick == 55 ? 2 : -5;
+                var pos = com.razlom.run.ArenaBuilder.standPos(run.center(), x, z);
+                player.teleportTo(run.level(), pos.x, pos.y, pos.z, tick == 55 ? -145 : -90, tick == 55 ? 0 : -5);
+            });
+        }
+        if (tick == 100) takePreview("crypt-aisle.png", mc, false);
+        if (tick == 155) takePreview("crypt-masks.png", mc, true);
+    }
+
+    private static void takePreview(String file, Minecraft mc, boolean finish) {
+        net.minecraft.client.Screenshot.grab(mc.gameDirectory, file, mc.getMainRenderTarget(), message -> {
+            if (finish) mc.execute(mc::stop);
+        });
+    }
+
     /** FOV: в забеге не зависит от бонуса скорости; при рывке — короткий «рывок» поля зрения. */
     @SubscribeEvent
     public static void fov(ComputeFovModifierEvent e) {

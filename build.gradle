@@ -54,6 +54,9 @@ neoForge {
     runs {
         client {
             client()
+            gameDirectory = project.file('visual-client')
+            programArguments.addAll '--quickPlaySingleplayer', 'crypt-preview', '--width', '1280', '--height', '720'
+            systemProperty 'razlom.debugRoom', 'razlom:press_crypt' 
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
