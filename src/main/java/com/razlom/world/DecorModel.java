@@ -19,7 +19,7 @@ import java.util.Map;
  */
 public final class DecorModel {
     public static final List<String> IDS = List.of("gate", "column", "furnace", "brazier", "wall_bay",
-            "archive_plaque", "archive_erased", "erasure_altar", "ossuary_bell", "casting_mold");
+            "archive_plaque", "archive_erased", "erasure_altar", "ossuary_bell", "casting_mold", "press_mask", "press_mask_cracked");
 
     /** Грань: uv 0..1, поворот, индекс текстуры. */
     public record Face(int dir, float u0, float v0, float u1, float v1, int rot, int tex) {}

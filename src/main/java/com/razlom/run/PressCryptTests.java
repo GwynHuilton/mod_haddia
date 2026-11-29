@@ -30,10 +30,20 @@ public final class PressCryptTests {
         h.assertTrue(run.hazards().laneCount() == 15
                 && run.level().getBlockState(center.offset(0, 1, 9)).is(Blocks.LIGHT_WEIGHTED_PRESSURE_PLATE)
                 && run.level().getBlockState(center.offset(0, 4, 7)).is(Blocks.PISTON), "15 прессов и педали на месте");
+        var mask = PressCrypt.mask(center);
+        h.assertTrue(run.level().getBlockState(mask).is(ModRegistry.DECOR_ANCHOR.get())
+                && "press_mask_cracked".equals(com.razlom.block.DecorAnchorBlock.model(run.level().getBlockState(mask)).id)
+                && "press_mask".equals(com.razlom.block.DecorAnchorBlock.model(run.level().getBlockState(mask.above(2))).id),
+                "треснувшая маска отличается от верхнего ряда");
         run.waves().startEncounter();
         var firstFight = new long[1];
         var firstOfferRevision = new int[1];
-        h.startSequence().thenWaitUntil(() -> h.assertTrue(run.waves().fighting()
+        h.startSequence().thenWaitUntil(() -> {
+                    var passage = center.offset(2, 1, 4);
+                    h.assertTrue(run.level().getBrightness(net.minecraft.world.level.LightLayer.SKY, passage) < 10
+                            && run.level().getBrightness(net.minecraft.world.level.LightLayer.BLOCK, passage) >= 8,
+                            "проход освещён при закрытом своде");
+                }).thenWaitUntil(() -> h.assertTrue(run.waves().fighting()
                         && run.waves().aliveEntities().stream().anyMatch(e -> e.getType() == ModRegistry.NICHE_KEEPER.get()),
                         "из первой группы вышел Хранитель ниш"))
                 .thenExecute(() -> {
@@ -97,7 +107,9 @@ public final class PressCryptTests {
                     var crack = new AttackShape.Circle(mask.x, mask.y - 1, mask.z, 1);
                     run.hazards().onStrike(player, crack);
                     run.hazards().onStrike(player, crack);
-                    h.assertTrue(run.stats().gold == gold + 30, "секретная маска выдаёт золото один раз");
+                    h.assertTrue(run.stats().gold == gold + 30
+                            && run.level().getBlockState(PressCrypt.mask(center)).is(Blocks.SHROOMLIGHT),
+                            "секретная маска исчезла и выдала золото один раз");
                     move(player, run, 2, 10);
                     player.setHealth(player.getMaxHealth());
                     player.invulnerableTime = 0;

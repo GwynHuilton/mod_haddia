@@ -19,7 +19,7 @@ public final class Net {
     private static final double FX_RANGE = 96.0;
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        PayloadRegistrar r = event.registrar("29");
+        PayloadRegistrar r = event.registrar("30");
         // клиент → сервер
         c2s(r, Messages.Attack.TYPE, Messages.Attack.CODEC, Messages.Attack::handle);
         c2s(r, Messages.Special.TYPE, Messages.Special.CODEC, Messages.Special::handle);

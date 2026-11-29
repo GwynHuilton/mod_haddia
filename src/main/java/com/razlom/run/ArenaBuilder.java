@@ -46,6 +46,7 @@ public final class ArenaBuilder {
 
     public static void build(ServerLevel level, BlockPos center, RoomLayout l) {
         int h = l.half();
+        boolean pressCrypt = PressCrypt.matches(l);
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         BlockState floor = l.floor().defaultBlockState();
         BlockState accent = l.floorAccent().defaultBlockState();
@@ -70,7 +71,7 @@ public final class ArenaBuilder {
                     }
                 } else {
                     BlockState s;
-                    if (dx % 5 == 0 && dz % 5 == 0) s = light;
+                    if (!pressCrypt && dx % 5 == 0 && dz % 5 == 0) s = light;
                     else if (Math.abs(dx) == h || Math.abs(dz) == h || (dx * dx + dz * dz) % 7 == 3) s = accent;
                     else s = floor;
                     level.setBlock(m, s, FLAGS);
@@ -94,12 +95,12 @@ public final class ArenaBuilder {
         if ("foundry".equals(l.extra().theme())) dressFoundry(level, center, l);
         if ("foundry_hall".equals(l.extra().theme())) dressFoundryHall(level, center, l);
         if (SlagBridge.matches(l)) SlagBridge.build(level, center);
-        if ("necropolis".equals(l.extra().theme()) || Columbarium.matches(l) || SlagBridge.matches(l) || PressCrypt.matches(l)) {
+        if ("necropolis".equals(l.extra().theme()) || Columbarium.matches(l) || SlagBridge.matches(l) || pressCrypt) {
             dressNecropolisDoors(level, center, l);
             dressSideArches(level, center, l);
         }
         if (Columbarium.matches(l)) Columbarium.dress(level, center, l);
-        if (PressCrypt.matches(l)) dressPressCrypt(level, center);
+        if (pressCrypt) dressPressCrypt(level, center, h);
         for (RoomExtra.FloorMark mark : l.extra().floorMarks()) {
             var area = mark.area();
             for (int x = area.minX(); x <= area.maxX(); x++) for (int z = area.minZ(); z <= area.maxZ(); z++) {
@@ -159,7 +160,7 @@ public final class ArenaBuilder {
     public static void openDoor(ServerLevel level, BlockPos c, RoomLayout l, int[] d) {
         boolean alongX = Math.abs(d[1]) >= Math.abs(d[0]);
         int sx = alongX ? 0 : Integer.signum(d[0]), sz = alongX ? Integer.signum(d[1]) : 0;
-        if (SlagBridge.matches(l)) {
+        if (SlagBridge.matches(l) || PressCrypt.matches(l)) {
             level.setBlock(c.offset(d[0], 5, d[1]), Blocks.SEA_LANTERN.defaultBlockState(), FLAGS);
         }
         for (int depth = -3; depth <= 1; depth++) for (int w = -1; w <= 1; w++) {
@@ -377,23 +378,46 @@ public final class ArenaBuilder {
         }
     }
 
-    private static void dressPressCrypt(ServerLevel level, BlockPos center) {
-        for (int x = -12; x <= 12; x++) {
-            for (int z = -12; z <= 12; z++) {
+    private static void dressPressCrypt(ServerLevel level, BlockPos center, int half) {
+        int edge = half + 1;
+        for (int x = -edge; x <= edge; x++) {
+            for (int z = -edge; z <= edge; z++) {
                 int height = 7 - Math.abs(x) / 5;
-                level.setBlock(center.offset(x, height, z),
-                        (z % 7 == 0 ? Blocks.POLISHED_BASALT : Blocks.DEEPSLATE_BRICKS).defaultBlockState(), FLAGS);
+                var block = z % 7 == 0 ? Blocks.POLISHED_BASALT : Blocks.DEEPSLATE_BRICKS;
+                level.setBlock(center.offset(x, height, z), block.defaultBlockState(), FLAGS);
+            }
+        }
+        for (int z : new int[]{-7, 0, 7}) {
+            for (int x = -half; x <= half; x++) {
+                var block = Math.floorMod(x, 5) == 0 ? Blocks.WAXED_WEATHERED_CUT_COPPER : Blocks.POLISHED_BASALT;
+                level.setBlock(center.offset(x, 5, z), block.defaultBlockState(), FLAGS);
+            }
+            for (int x : new int[]{-7, -2, 2, 7}) {
+                level.setBlock(center.offset(x, 4, z), Blocks.SOUL_LANTERN.defaultBlockState()
+                        .setValue(BlockStateProperties.HANGING, true), FLAGS);
             }
         }
         for (int side : new int[]{-1, 1}) {
-            for (int z : new int[]{-10, -5, 0, 5, 10}) {
-                var pos = center.offset(side * 12, 2, z);
-                level.setBlock(pos, Blocks.WAXED_OXIDIZED_CUT_COPPER.defaultBlockState(), FLAGS);
-                level.setBlock(pos.above(), Blocks.SOUL_LANTERN.defaultBlockState(), FLAGS);
-                level.setBlock(pos.below(), Blocks.CHISELED_POLISHED_BLACKSTONE.defaultBlockState(), FLAGS);
+            Direction inward = side < 0 ? Direction.EAST : Direction.WEST;
+            int wallX = side * half;
+            for (int z : new int[]{-10, -4, 4, 10}) {
+                var light = center.offset(side * 2, -1, z);
+                level.setBlock(light, Blocks.SEA_LANTERN.defaultBlockState(), FLAGS);
+                level.setBlock(light.above(), Blocks.WAXED_OXIDIZED_COPPER_GRATE.defaultBlockState(), FLAGS);
+            }
+            for (int z : new int[]{-9, -5, -1, 3, 7, 11}) {
+                var anchor = center.offset(wallX, 2, z);
+                level.setBlock(anchor.relative(inward.getOpposite()), Blocks.CHISELED_DEEPSLATE.defaultBlockState(), FLAGS);
+                placeModel(level, anchor, side > 0 && z == -5 ? "press_mask_cracked" : "press_mask", inward);
+                placeModel(level, anchor.above(2), "press_mask", inward);
+                if (z == -9 || z == 3 || z == 11) {
+                    var sconce = anchor.above().relative(inward);
+                    level.setBlock(sconce.above(), Blocks.WAXED_WEATHERED_CUT_COPPER.defaultBlockState(), FLAGS);
+                    level.setBlock(sconce, Blocks.LANTERN.defaultBlockState()
+                            .setValue(BlockStateProperties.HANGING, true), FLAGS);
+                }
             }
         }
-        level.setBlock(PressCrypt.mask(center), Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS.defaultBlockState(), FLAGS);
     }
 
     /** Опасности-блоки: урна — расписной горшок на магме (светящаяся трещина), паровая решётка — медный сток над магмой. */
@@ -431,7 +455,6 @@ public final class ArenaBuilder {
                     var column = p.relative(direction).above(4);
                     level.setBlock(column, Blocks.PISTON.defaultBlockState()
                             .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING, Direction.DOWN), FLAGS);
-                    level.setBlock(column.above(), Blocks.POLISHED_BASALT.defaultBlockState(), FLAGS);
                     var pedal = PressCrypt.pedal(p, direction);
                     level.setBlock(pedal.below(), Blocks.WAXED_CHISELED_COPPER.defaultBlockState(), FLAGS);
                     level.setBlock(pedal, Blocks.LIGHT_WEIGHTED_PRESSURE_PLATE.defaultBlockState(), FLAGS);

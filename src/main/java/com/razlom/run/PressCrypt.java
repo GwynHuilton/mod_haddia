@@ -3,6 +3,7 @@ package com.razlom.run;
 import com.razlom.combat.AttackShape;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.Blocks;
@@ -47,8 +48,16 @@ final class PressCrypt {
     }
 
     void tick(ServerPlayer player) {
-        if (!run.waves().encounterActive() || !keepsWaveOpen()) return;
         long now = run.level().getGameTime();
+        if (now % 30 == 0) {
+            int row = (int) (now / 30 % 3) * 7 - 7;
+            var center = run.center();
+            for (int side : new int[]{-1, 1}) {
+                run.level().sendParticles(ParticleTypes.WHITE_ASH, center.getX() + side * 9 + .5,
+                        center.getY() + 4.2, center.getZ() + row + .5, 2, .45, .14, .4, .01);
+            }
+        }
+        if (!run.waves().encounterActive() || !keepsWaveOpen()) return;
         if (state == State.WAITING) {
             state = State.ACTIVE;
             endsAt = now + DURATION;
