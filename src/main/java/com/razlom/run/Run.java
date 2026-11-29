@@ -341,7 +341,8 @@ public final class Run implements WaveController.Host {
         var routes = layout.extra().routes();
         boolean toBridge = stats.rooms + 1 == SlagBridge.DEPTH && layout.id().startsWith("razlom:")
                 && "combat".equals(layout.extra().type()) && RoomLayout.Loader.get(SlagBridge.ID) != null;
-        var modifiers = java.util.Arrays.stream(Modifier.values())
+        boolean toPressCrypt = layout.extra().next().equals(List.of(PressCrypt.ID));
+        var modifiers = toPressCrypt ? List.of(Modifier.RAGE, Modifier.SILENCE) : java.util.Arrays.stream(Modifier.values())
                 .filter(modifier -> !toBridge || (modifier != Modifier.SMOKE && modifier != Modifier.ALARM)).toList();
         List<Integer> freeDoors = java.util.stream.IntStream.range(0, n)
                 .filter(i -> !routes.containsKey(i) || !routes.get(i).available(stats.rooms + 1))
