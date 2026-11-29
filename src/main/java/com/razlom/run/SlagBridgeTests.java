@@ -247,8 +247,8 @@ public final class SlagBridgeTests {
         for (int i = 0; i < 32; i++) {
             run.rollDoors(false);
             h.assertTrue(run.doors().stream().filter(door -> SlagBridge.ID.equals(door.destination()))
-                    .noneMatch(door -> door.mod() == Run.Modifier.SMOKE),
-                    "на мосту сохраняется вид на город");
+                    .noneMatch(door -> door.mod() == Run.Modifier.SMOKE || door.mod() == Run.Modifier.ALARM),
+                    "модификаторы сохраняют вид на город и порядок волн");
         }
         int toBridge = run.doors().getFirst().reward() == Run.Reward.ITEM ? 1 : 0;
         run.onWaveCleared(2, true);
