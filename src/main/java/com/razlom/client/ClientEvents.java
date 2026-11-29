@@ -105,7 +105,26 @@ public final class ClientEvents {
             });
         }
         if (tick == 100) takePreview("crypt-aisle.png", mc, false);
-        if (tick == 155) takePreview("crypt-masks.png", mc, true);
+        if (tick == 155) takePreview("crypt-masks.png", mc, false);
+        if (tick == 168 || tick == 245) {
+            var uuid = mc.player.getUUID();
+            server.execute(() -> {
+                var player = server.getPlayerList().getPlayer(uuid);
+                var run = player == null ? null : com.razlom.run.RunManager.get(player);
+                if (run == null) return;
+                if (tick == 168) {
+                    player.getAbilities().invulnerable = true;
+                    var pos = com.razlom.run.ArenaBuilder.standPos(run.center(), -1, 11);
+                    player.teleportTo(run.level(), pos.x, pos.y, pos.z, -166, 12);
+                    run.waves().startNextWave(0);
+                } else {
+                    var from = com.razlom.run.ArenaBuilder.standPos(run.center(), -1, 9);
+                    var to = com.razlom.run.ArenaBuilder.standPos(run.center(), 1, 9);
+                    run.hazards().onDash(player, from, to);
+                }
+            });
+        }
+        if (tick == 253) takePreview("crypt-warning.png", mc, true);
     }
 
     private static void takePreview(String file, Minecraft mc, boolean finish) {

@@ -35,7 +35,7 @@ jobs:
           fi
           timeout 325s xvfb-run -a -s '-screen 0 1366x768x24' ./gradlew --no-daemon runClient > preview-client.log 2>&1 || tail -100 preview-client.log
           count=$(find visual-client/screenshots -name 'crypt-*.png' | wc -l)
-          test "$count" = 3
+          test "$count" = 4
       - uses: actions/upload-artifact@v4
         if: always()
         with:
