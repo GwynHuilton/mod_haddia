@@ -90,7 +90,10 @@ public final class Run implements WaveController.Host {
         return damageForRoom(room) / (tempoTuned(mob) ? 1.2 : 1);
     }
 
-    @Override public int overlapAt() { return modifier == Modifier.ALARM ? 4 : 2; }
+    @Override public int overlapAt() {
+        if (SlagBridge.matches(layout)) return 0;
+        return modifier == Modifier.ALARM ? 4 : 2;
+    }
     @Override public int fieldLimit() {
         int limit = RazlomConfig.MAX_ENEMIES.get();
         return isInferno(layout) ? Math.min(12, limit + 2) : Math.min(10, limit);
@@ -329,6 +332,10 @@ public final class Run implements WaveController.Host {
         java.util.Collections.shuffle(pool, new java.util.Random(rnd.nextLong()));
         boolean hard = stats.rooms + 1 >= HARD_FROM;
         var routes = layout.extra().routes();
+        boolean toBridge = stats.rooms + 1 == SlagBridge.DEPTH && layout.id().startsWith("razlom:")
+                && "combat".equals(layout.extra().type()) && RoomLayout.Loader.get(SlagBridge.ID) != null;
+        var modifiers = java.util.Arrays.stream(Modifier.values())
+                .filter(modifier -> !toBridge || modifier != Modifier.SMOKE).toList();
         List<Integer> freeDoors = java.util.stream.IntStream.range(0, n)
                 .filter(i -> !routes.containsKey(i) || !routes.get(i).available(stats.rooms + 1))
                 .boxed().toList();
@@ -353,9 +360,8 @@ public final class Run implements WaveController.Host {
                 list.add(new Door(route.reward(), null, false, route.room()));
                 continue;
             }
-            Modifier mod = hard && rnd.nextDouble() < MODIFIER_CHANCE ? Modifier.values()[rnd.nextInt(Modifier.values().length)] : null;
-            String destination = stats.rooms + 1 == SlagBridge.DEPTH && layout.id().startsWith("razlom:")
-                    && "combat".equals(layout.extra().type()) && RoomLayout.Loader.get(SlagBridge.ID) != null ? SlagBridge.ID : null;
+            Modifier mod = hard && rnd.nextDouble() < MODIFIER_CHANCE ? modifiers.get(rnd.nextInt(modifiers.size())) : null;
+            String destination = toBridge ? SlagBridge.ID : null;
             list.add(new Door(pool.get(i % pool.size()), mod, false, destination));
         }
         if (infernoDoor >= 0) {

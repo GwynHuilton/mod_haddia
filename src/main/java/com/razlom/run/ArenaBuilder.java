@@ -158,6 +158,9 @@ public final class ArenaBuilder {
     public static void openDoor(ServerLevel level, BlockPos c, RoomLayout l, int[] d) {
         boolean alongX = Math.abs(d[1]) >= Math.abs(d[0]);
         int sx = alongX ? 0 : Integer.signum(d[0]), sz = alongX ? Integer.signum(d[1]) : 0;
+        if (SlagBridge.matches(l)) {
+            level.setBlock(c.offset(d[0], 5, d[1]), Blocks.SEA_LANTERN.defaultBlockState(), FLAGS);
+        }
         for (int depth = -3; depth <= 1; depth++) for (int w = -1; w <= 1; w++) {
             BlockPos floor = c.offset(d[0] + (alongX ? w : 0) + sx * depth, 0,
                     d[1] + (alongX ? 0 : w) + sz * depth);

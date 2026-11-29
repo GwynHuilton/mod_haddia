@@ -237,6 +237,96 @@ public final class SlagBridgeTests {
                 }).thenSucceed();
     }
 
+    @GameTest(template = "empty", timeoutTicks = 950, batch = "slag_bridge_route")
+    public static void bridgeCanBeEnteredClearedAndLeftThroughPortals(GameTestHelper h) {
+        var player = h.makeMockServerPlayerInLevel();
+        player.setGameMode(GameType.SURVIVAL);
+        var run = RunManager.startRunUnchecked(player, RoomLayout.Loader.get("razlom:columbarium"));
+        player.getAbilities().invulnerable = true;
+        run.stats().rooms = 3;
+        for (int i = 0; i < 32; i++) {
+            run.rollDoors(false);
+            h.assertTrue(run.doors().stream().filter(door -> SlagBridge.ID.equals(door.destination()))
+                    .noneMatch(door -> door.mod() == Run.Modifier.SMOKE),
+                    "на мосту сохраняется вид на город");
+        }
+        int toBridge = run.doors().getFirst().reward() == Run.Reward.ITEM ? 1 : 0;
+        run.onWaveCleared(2, true);
+        takePortal(run, player, toBridge);
+
+        var level = run.level();
+        var bridge = run.center();
+        h.assertTrue(SlagBridge.matches(run.layout()) && run.stats().rooms == 4
+                && run.entryPos().equals(ArenaBuilder.standPos(bridge, 0, 15))
+                && player.position().distanceToSqr(run.entryPos()) < 0.01, "портал ведёт на южную площадку");
+        for (int[] door : run.exits()) {
+            h.assertTrue(!level.getBlockState(bridge.offset(door[0], 1, door[1])).is(ModRegistry.RIFT_PORTAL.get())
+                    && !level.getBlockState(bridge.offset(door[0], 5, door[1])).is(Blocks.SEA_LANTERN),
+                    "северные ворота закрыты и не горят во время боя");
+        }
+        var eye = bridge.above(2);
+        var guide = bridge.offset(2, 1, 6);
+        var sequence = h.startSequence()
+                .thenWaitUntil(() -> h.assertTrue(
+                        level.getBrightness(net.minecraft.world.level.LightLayer.SKY, eye) < 15
+                                && level.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, guide) >= 8,
+                        "свод ослабил дневной свет, а решётки освещают маршрут"));
+        for (int wave = 0; wave < 3; wave++) {
+            int index = wave;
+            sequence.thenWaitUntil(() -> h.assertTrue(run.waves().wave() == index && run.waves().fighting(),
+                            "волна " + (index + 1) + " вышла целиком через обычное прохождение"))
+                    .thenExecute(() -> {
+                        var enemies = run.waves().aliveEntities();
+                        h.assertTrue(enemies.size() == run.waves().plannedCount(index), "появился полный состав волны");
+                        if (index < 2) {
+                            double mid = run.arenaCenter().z;
+                            h.assertTrue(enemies.stream().anyMatch(e -> e.getZ() < mid - 5)
+                                    && enemies.stream().anyMatch(e -> e.getZ() > mid + 5),
+                                    "враги зашли с обоих концов");
+                        } else {
+                            h.assertTrue(enemies.stream().anyMatch(e -> e.getType() == ModRegistry.ELITE_FOUNDER.get())
+                                    && enemies.stream().filter(e -> e.getType() == ModRegistry.URN_BEARER.get()).count() == 2,
+                                    "вышли литейщик и два урноноса");
+                        }
+                        enemies.forEach(e -> ((Mob) e).setNoAi(true));
+                        enemies.stream().skip(1).forEach(net.minecraft.world.entity.Entity::discard);
+                    }).thenExecuteAfter(5, () -> {
+                        h.assertTrue(run.waves().wave() == index && run.phase() == Run.Phase.ARENA,
+                                "последний враг удерживает текущую волну");
+                        run.waves().aliveEntities().forEach(net.minecraft.world.entity.Entity::discard);
+                    });
+        }
+        sequence.thenWaitUntil(() -> h.assertTrue(run.phase() == Run.Phase.CLEARED, "мост зачищен"))
+                .thenExecute(() -> {
+                    for (int[] door : run.exits()) {
+                        h.assertTrue(level.getBlockState(bridge.offset(door[0], 1, door[1])).is(ModRegistry.RIFT_PORTAL.get())
+                                && level.getBlockState(bridge.offset(door[0], 5, door[1])).is(Blocks.SEA_LANTERN),
+                                "оба выхода открылись и загорелись");
+                    }
+                    for (int z = -15; z <= 15; z++) {
+                        var point = ArenaBuilder.standPos(bridge, -1, z);
+                        var floor = BlockPos.containing(point).below();
+                        h.assertTrue(level.getBlockState(floor).isFaceSturdy(level, floor, net.minecraft.core.Direction.UP)
+                                && !level.getBlockCollisions(player, player.getDimensions(player.getPose()).makeBoundingBox(point))
+                                        .iterator().hasNext(), "проход мимо изложницы свободен на z=" + z);
+                    }
+                    int normal = run.doors().getFirst().inferno() ? 1 : 0;
+                    takePortal(run, player, normal);
+                    h.assertTrue(run.stats().rooms == 5 && !SlagBridge.matches(run.layout()), "портал ведёт в пятую комнату");
+                })
+                .thenWaitUntil(() -> h.assertTrue(level.isEmptyBlock(bridge.above(10))
+                        && level.isEmptyBlock(bridge.offset(2, -1, 6)), "свод и светильники удалены при выходе"))
+                .thenExecute(() -> RunManager.endRun(run, RunManager.EndReason.DEATH))
+                .thenSucceed();
+    }
+
+    private static void takePortal(Run run, ServerPlayer player, int index) {
+        int[] door = run.exits().get(index);
+        var portal = run.center().offset(door[0], 1, door[1]);
+        move(player, run, Vec3.atBottomCenterOf(portal), 180);
+        run.level().getBlockState(portal).entityInside(run.level(), portal, player);
+    }
+
     private static void assertSight(GameTestHelper h, Run run, int z, BlockPos target) {
         var eye = ArenaBuilder.standPos(run.center(), 0, z).add(0, 1.62, 0);
         var hit = run.level().clip(new ClipContext(eye, Vec3.atCenterOf(target), ClipContext.Block.OUTLINE,

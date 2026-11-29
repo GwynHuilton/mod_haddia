@@ -25,6 +25,7 @@ final class SlagBridgeDecor {
             SlagBridgeVista.build(level, center, side);
         }
         suspendMold(level, center);
+        shadeDeck(level, center);
     }
 
     private static void layDeck(ServerLevel level, BlockPos center) {
@@ -115,6 +116,28 @@ final class SlagBridgeDecor {
                 set(level, center, side * 5, 1, end * z, Blocks.POLISHED_BLACKSTONE_BRICK_WALL);
             }
         }
+    }
+
+    /** Свод затеняет настил днём, оставляя просветы к городу открытыми. */
+    private static void shadeDeck(ServerLevel level, BlockPos center) {
+        for (int z = -17; z <= 17; z++) {
+            boolean rib = Math.floorMod(z + 2, 7) == 0;
+            for (int x = -8; x <= 8; x++) {
+                int height = 10 - Math.abs(x) / 3;
+                set(level, center, x, height, z, rib ? Blocks.POLISHED_BASALT : MASONRY);
+                if (Math.abs(x) == 3 || Math.abs(x) == 6) {
+                    set(level, center, x, height - 1, z, rib ? STAIN : DARK);
+                }
+            }
+        }
+        // Утопленные фонари обозначают ось безопасного прохода и обе площадки.
+        for (int z : new int[]{-12, -6, 6, 12}) {
+            for (int x : new int[]{-2, 2}) {
+                set(level, center, x, -1, z, Blocks.SEA_LANTERN);
+                set(level, center, x, 0, z, Blocks.WAXED_OXIDIZED_COPPER_GRATE);
+            }
+        }
+        set(level, center, 0, 3, 17, Blocks.SEA_LANTERN);
     }
 
     private static void suspendMold(ServerLevel level, BlockPos center) {
