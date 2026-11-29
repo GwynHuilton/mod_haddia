@@ -250,7 +250,10 @@ public final class SlagBridgeTests {
                     .noneMatch(door -> door.mod() == Run.Modifier.SMOKE || door.mod() == Run.Modifier.ALARM),
                     "модификаторы сохраняют вид на город и порядок волн");
         }
-        int toBridge = run.doors().getFirst().reward() == Run.Reward.ITEM ? 1 : 0;
+        int toBridge = java.util.stream.IntStream.range(0, run.doors().size())
+                .filter(index -> SlagBridge.ID.equals(run.doors().get(index).destination()))
+                .findFirst().orElseThrow();
+        boolean itemReward = run.doors().get(toBridge).reward() == Run.Reward.ITEM;
         run.onWaveCleared(2, true);
         takePortal(run, player, toBridge);
 
@@ -311,6 +314,12 @@ public final class SlagBridgeTests {
                                         .iterator().hasNext(), "проход мимо изложницы свободен на z=" + z);
                     }
                     int normal = run.doors().getFirst().inferno() ? 1 : 0;
+                    if (itemReward) {
+                        h.assertTrue(run.lootOffer() != null, "мост выдал предмет за зачистку");
+                        takePortal(run, player, normal);
+                        h.assertTrue(run.stats().rooms == 4, "портал дождался решения по предмету");
+                        run.chooseLoot(player, 4, false);
+                    }
                     takePortal(run, player, normal);
                     h.assertTrue(run.stats().rooms == 5 && !SlagBridge.matches(run.layout()), "портал ведёт в пятую комнату");
                 })
