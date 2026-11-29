@@ -321,7 +321,7 @@ public final class SlagBridgeTests {
                         run.chooseLoot(player, 4, false);
                     }
                     takePortal(run, player, normal);
-                    h.assertTrue(run.stats().rooms == 5 && !SlagBridge.matches(run.layout()), "портал ведёт в пятую комнату");
+                    h.assertTrue(run.stats().rooms == 5 && PressCrypt.matches(run.layout()), "портал ведёт в пятую комнату");
                 })
                 .thenWaitUntil(() -> h.assertTrue(level.isEmptyBlock(bridge.above(10))
                         && level.isEmptyBlock(bridge.offset(2, -1, 6)), "свод и светильники удалены при выходе"))

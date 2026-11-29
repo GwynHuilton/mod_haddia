@@ -353,6 +353,7 @@ public final class CombatState {
             Net.toPlayer(p, new Messages.DashReject(dash.charges()));
             return false;
         }
+        run.hazards().onDash(p, dashOrigin, pos);
         return true;
     }
 

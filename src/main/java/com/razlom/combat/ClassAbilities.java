@@ -83,6 +83,7 @@ public final class ClassAbilities {
                 }
             }
             if (finisher) run.hazards().onFinisherShot(p, p.getEyePosition(), end);
+            run.hazards().onProjectile(p, p.getEyePosition(), end);
             trail(p, end, false);
         } else {
             var shot = aim(p, 17, .30);
@@ -120,6 +121,7 @@ public final class ClassAbilities {
         }
         if (type == RiftClass.ARCHER) {
             var aim = aim(p, run.archerBow().specialReach(), .65);
+            run.hazards().onProjectile(p, p.getEyePosition(), aim.end);
             trail(p, aim.end, false);
             // Точка попадания ограничивается первой стеной даже для пробивающего выстрела.
             for (var enemy : aim.targets.stream().limit(3).toList()) hit(p, enemy, 8.5f, Damage.Kind.SPECIAL, true);

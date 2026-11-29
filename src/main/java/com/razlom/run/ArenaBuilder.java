@@ -94,11 +94,12 @@ public final class ArenaBuilder {
         if ("foundry".equals(l.extra().theme())) dressFoundry(level, center, l);
         if ("foundry_hall".equals(l.extra().theme())) dressFoundryHall(level, center, l);
         if (SlagBridge.matches(l)) SlagBridge.build(level, center);
-        if ("necropolis".equals(l.extra().theme()) || Columbarium.matches(l) || SlagBridge.matches(l)) {
+        if ("necropolis".equals(l.extra().theme()) || Columbarium.matches(l) || SlagBridge.matches(l) || PressCrypt.matches(l)) {
             dressNecropolisDoors(level, center, l);
             dressSideArches(level, center, l);
         }
         if (Columbarium.matches(l)) Columbarium.dress(level, center, l);
+        if (PressCrypt.matches(l)) dressPressCrypt(level, center);
         for (RoomExtra.FloorMark mark : l.extra().floorMarks()) {
             var area = mark.area();
             for (int x = area.minX(); x <= area.maxX(); x++) for (int z = area.minZ(); z <= area.maxZ(); z++) {
@@ -376,6 +377,25 @@ public final class ArenaBuilder {
         }
     }
 
+    private static void dressPressCrypt(ServerLevel level, BlockPos center) {
+        for (int x = -12; x <= 12; x++) {
+            for (int z = -12; z <= 12; z++) {
+                int height = 7 - Math.abs(x) / 5;
+                level.setBlock(center.offset(x, height, z),
+                        (z % 7 == 0 ? Blocks.POLISHED_BASALT : Blocks.DEEPSLATE_BRICKS).defaultBlockState(), FLAGS);
+            }
+        }
+        for (int side : new int[]{-1, 1}) {
+            for (int z : new int[]{-10, -5, 0, 5, 10}) {
+                var pos = center.offset(side * 12, 2, z);
+                level.setBlock(pos, Blocks.WAXED_OXIDIZED_CUT_COPPER.defaultBlockState(), FLAGS);
+                level.setBlock(pos.above(), Blocks.SOUL_LANTERN.defaultBlockState(), FLAGS);
+                level.setBlock(pos.below(), Blocks.CHISELED_POLISHED_BLACKSTONE.defaultBlockState(), FLAGS);
+            }
+        }
+        level.setBlock(PressCrypt.mask(center), Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS.defaultBlockState(), FLAGS);
+    }
+
     /** Опасности-блоки: урна — расписной горшок на магме (светящаяся трещина), паровая решётка — медный сток над магмой. */
     static void placeHazards(ServerLevel level, BlockPos c, RoomLayout l) {
         for (RoomExtra.Hazard hazard : l.extra().hazards()) {
@@ -405,6 +425,16 @@ public final class ArenaBuilder {
                         if (level.getBlockState(mark).is(l.floor()))
                             level.setBlock(mark, Blocks.CHISELED_TUFF_BRICKS.defaultBlockState(), FLAGS);
                     }
+                }
+                case PressCrypt.PRESS -> {
+                    Direction direction = Direction.byName(hz.dir());
+                    var column = p.relative(direction).above(4);
+                    level.setBlock(column, Blocks.PISTON.defaultBlockState()
+                            .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING, Direction.DOWN), FLAGS);
+                    level.setBlock(column.above(), Blocks.POLISHED_BASALT.defaultBlockState(), FLAGS);
+                    var pedal = PressCrypt.pedal(p, direction);
+                    level.setBlock(pedal.below(), Blocks.WAXED_CHISELED_COPPER.defaultBlockState(), FLAGS);
+                    level.setBlock(pedal, Blocks.LIGHT_WEIGHTED_PRESSURE_PLATE.defaultBlockState(), FLAGS);
                 }
                 case "pillar" -> CollapsingSupport.place(level, p.above());
                 case "bell" -> placeModel(level, p.above(4), "ossuary_bell", Direction.byName(hz.dir()));

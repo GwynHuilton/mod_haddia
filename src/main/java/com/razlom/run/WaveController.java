@@ -193,6 +193,24 @@ public final class WaveController {
         if (wave < 0 && !waves.isEmpty()) schedule(0);
     }
 
+    /** Дополнительный боец испытания занимает обычный слот и получает обычный телеграф. */
+    void queuePressureEnemy(String enemy, int limit) {
+        if (state != State.FIGHT || aliveCount() >= Math.min(limit, host.fieldLimit())) return;
+        var anchors = new ArrayList<>(host.spawnPoints());
+        if (anchors.isEmpty()) return;
+        Collections.shuffle(anchors, new java.util.Random(host.level().getRandom().nextLong()));
+        queue.addLast(new Order(enemyType(enemy), List.copyOf(anchors), 0, false, false));
+    }
+
+    void endSurvivalWave() {
+        aliveEntities().forEach(Entity::discard);
+        alive.clear();
+        queue.clear();
+        telegraphing.clear();
+        supports.clear();
+        supportIds.clear();
+    }
+
     private void schedule(int delayTicks) {
         wave++;
         RandomSource rnd = host.level().getRandom();

@@ -49,6 +49,9 @@ public final class Run implements WaveController.Host {
     private RoomLayout layout;
     private AABB fullBox, innerBox;
     private Hazards hazards;
+    @Nullable private PressCrypt pressCrypt;
+    private boolean pressLootChoice;
+    private int pressBoonPicks;
     private int healingOrbsSpawned;
     private boolean respiteGranted;
     private final Loadout loadout = new Loadout();
@@ -269,6 +272,9 @@ public final class Run implements WaveController.Host {
         waves.planElites(tier, inferno, net.minecraft.util.RandomSource.create(id ^ (0x9E3779B97F4A7C15L * room)));
         eliteEffects = new EliteEffects(this);
         if (!enc.isEmpty()) this.waves.withPatterns(enc.stream().map(RoomExtra.Wave::pattern).toList());
+        this.pressCrypt = PressCrypt.matches(layout) ? new PressCrypt(this) : null;
+        this.pressLootChoice = false;
+        this.pressBoonPicks = 0;
         this.hazards = new Hazards(this, center, layout);
         this.healingOrbsSpawned = 0;
         this.respiteGranted = false;
@@ -283,6 +289,7 @@ public final class Run implements WaveController.Host {
     }
 
     public Hazards hazards() { return hazards; }
+    @Nullable PressCrypt pressCrypt() { return pressCrypt; }
     public RunTelemetry telemetry() { return telemetry; }
 
     public void trackBoonMenu(int revision, boolean open) {
@@ -445,7 +452,11 @@ public final class Run implements WaveController.Host {
     @Nullable WeaponLoot lootOffer() { return lootOffer; }
 
     boolean promptLoot(ServerPlayer player) {
-        if (lootOffer == null) return false;
+        if (lootOffer == null) {
+            if (pressBoonPicks <= 0) return false;
+            player.displayClientMessage(Component.translatable("razlom.crypt.collect"), true);
+            return true;
+        }
         long now = level().getGameTime();
         if (now >= lootPromptReady) {
             lootPromptReady = now + 10;
@@ -453,7 +464,7 @@ public final class Run implements WaveController.Host {
                     .map(Loadout.Owned::def)
                     .filter(def -> def.weapon() == weaponId() && def.weapon() != lootOffer.weapon())
                     .map(def -> def.nameKey()).toList();
-            Net.toPlayer(player, new Messages.LootOffer(id, stats.rooms, equipment.view(), lootOffer.view(), disabled));
+            Net.toPlayer(player, new Messages.LootOffer(id, stats.rooms, equipment.view(), lootOffer.view(), disabled, pressLootChoice));
         }
         return true;
     }
@@ -463,6 +474,8 @@ public final class Run implements WaveController.Host {
                 || player.serverLevel() != level() || !playerId.equals(player.getUUID())) return;
         WeaponLoot found = lootOffer;
         lootOffer = null;
+        boolean twoBoons = pressLootChoice && !equip;
+        pressLootChoice = false;
         if (equip) {
             equipment = found;
             combat.discardBufferedAttack();
@@ -471,6 +484,10 @@ public final class Run implements WaveController.Host {
                     equipment.title()), true);
         }
         Net.toPlayer(player, new Messages.RunState(true, combat.runTuning()));
+        if (twoBoons) {
+            pressBoonPicks = 2;
+            spawnOrb(1);
+        }
     }
     @Nullable public RiftClass.Branch branch() { return branch; }
     public boolean choosingBranch() { return choosingBranch; }
@@ -508,7 +525,7 @@ public final class Run implements WaveController.Host {
     public CombatState combat() { return combat; }
     public Stats stats() { return stats; }
     public WaveController waves() { return waves; }
-    @Override public boolean pendingImpact() { return hazards.hasCarriedBlast() || hazards.pendingBridgeCollapse(); }
+    @Override public boolean pendingImpact() { return hazards.hasCarriedBlast() || hazards.pendingBridgeCollapse() || pressCrypt != null && pressCrypt.keepsWaveOpen(); }
 
     @Override
     public boolean allowSupportAt(Vec3 point) {
@@ -743,6 +760,7 @@ public final class Run implements WaveController.Host {
             orbPending = iconsPending = false;
         }
         hazards.tick(p, phase == Phase.ARENA && waves.encounterActive());
+        if (pressCrypt != null && RunManager.get(p) == this) pressCrypt.tick(p);
         // Задымление: клубы гари над полом (сервер — их видят все в комнате)
         if (modifier == Modifier.SMOKE && level().getGameTime() % 3 == 0) {
             var r = level().getRandom();
@@ -772,6 +790,7 @@ public final class Run implements WaveController.Host {
     private void spawnOrb(int guaranteedRare) {
         var options = withRareOptions(rollBoons(java.util.Set.of()), guaranteedRare);
         if (options.isEmpty()) {
+            pressBoonPicks = 0;
             if (phase == Phase.ARENA && waves.wave() < 0) startWaveIn = 0;
             else if (player() != null) giveGold(player(), SKIP_BOON_GOLD);
             return;
@@ -879,6 +898,7 @@ public final class Run implements WaveController.Host {
 
     private void consumeOrb(ServerPlayer p) {
         discardOffer(p);
+        if (pressBoonPicks > 0 && --pressBoonPicks > 0) spawnOrb(1);
         if (phase == Phase.ARENA && waves.wave() < 0) startWaveIn = 0;
     }
 
@@ -903,7 +923,10 @@ public final class Run implements WaveController.Host {
         boolean bossHall = hazards.slagStage() != null;
         int guaranteedRare = bossHall || r == Reward.RARE_BOON || r == Reward.INFERNO || r == Reward.BOON && boosted
                 ? Integer.MAX_VALUE : r == Reward.BOON ? 1 : 0;
-        if (r == Reward.ITEM) {
+        if (pressCrypt != null && pressCrypt.succeeded()) {
+            pressLootChoice = true;
+            offerWeaponLoot(p, WeaponLoot.legendary(LegendaryWeapon.forClass(combatClass)));
+        } else if (r == Reward.ITEM) {
             offerWeaponLoot(p, WeaponLoot.roll(combatClass, boosted, level().getRandom()));
         } else {
             spawnOrb(guaranteedRare);

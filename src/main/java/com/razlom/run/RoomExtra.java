@@ -27,7 +27,7 @@ public record RoomExtra(String type, String theme, boolean mirror, List<int[]> a
                         List<String> next, boolean start, boolean sideDrains, Map<Integer, Route> routes, List<Wave> lateEncounter, int[] healingPoint, List<Wall> walls, List<FloorArea> memorySectors, List<FloorMark> floorMarks) {
 
     public static final Set<String> TYPES = Set.of("combat", "entry", "forge", "trial", "rest", "shop", "boss", "inferno");
-    public static final Set<String> HAZARDS = Set.of("press", "pillar", "urn", "slag", "steam", "bell", "rod", "edge", "conduit", "casting_mold", "valve", "relay");
+    public static final Set<String> HAZARDS = Set.of("press", PressCrypt.PRESS, "pillar", "urn", "slag", "steam", "bell", "rod", "edge", "conduit", "casting_mold", "valve", "relay");
     public static final Set<String> PATTERNS = Set.of("pincer", "ambush", "cover", "swarm", "hunt", "flank_hunt", "plain", "west", "east", "crossfire", "guarded_crossfire", "bridge_pincer", "bridge_north", "bridge_south");
     public static final Set<String> DIRS = Set.of("north", "south", "east", "west");
     /** Не больше 10 врагов одновременно (ТЗ). */
@@ -104,6 +104,12 @@ public record RoomExtra(String type, String theme, boolean mirror, List<int[]> a
                 throw new IllegalArgumentException("hazards: для подвешенной изложницы нужно 7 блоков по высоте");
             String dir = oneOf(GsonHelper.getAsString(h, "dir", "north"), DIRS, "hazards.dir");
             Hazard hazard = new Hazard(t, pos, dir);
+            if (PressCrypt.PRESS.equals(t)) {
+                var pedal = PressCrypt.pedal(net.minecraft.core.BlockPos.ZERO.offset(pos[0], 0, pos[1]),
+                        net.minecraft.core.Direction.byName(dir));
+                if (wallHeight < 5 || Math.abs(pedal.getX()) > inner || Math.abs(pedal.getZ()) > inner)
+                    throw new IllegalArgumentException("hazards: пресс и педаль должны помещаться в комнате");
+            }
             if (ArenaDevice.isDevice(t)) {
                 var end = new ArenaDevice(net.minecraft.core.BlockPos.ZERO.offset(pos[0], 0, pos[1]), hazard).shape;
                 var point = end instanceof com.razlom.combat.AttackShape.Line line

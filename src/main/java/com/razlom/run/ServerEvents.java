@@ -284,7 +284,9 @@ public final class ServerEvents {
     public static void hurt(LivingDamageEvent.Post e) {
         if (e.getNewDamage() > 0 && e.getEntity() instanceof com.razlom.entity.UrnBearer bearer) bearer.interruptThrow();
         if (e.getEntity() instanceof ServerPlayer p && RunManager.get(p) != null && e.getNewDamage() > 0) {
-            RunManager.get(p).telemetry().incoming(e.getSource(), e.getNewDamage(), p);
+            Run run = RunManager.get(p);
+            run.telemetry().incoming(e.getSource(), e.getNewDamage(), p);
+            if (run.pressCrypt() != null) run.pressCrypt().onDamage(p);
             Entity src = e.getSource().getEntity();
             BoonEvents.fire(p, BoonEvent.HURT, src instanceof net.minecraft.world.entity.LivingEntity le ? le : null, p.position());
         }

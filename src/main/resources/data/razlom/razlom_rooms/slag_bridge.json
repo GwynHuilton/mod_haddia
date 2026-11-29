@@ -129,7 +129,6 @@
     }
   ],
   "next": [
-    "razlom:foundry",
-    "razlom:foundry_reverse"
+    "razlom:press_crypt"
   ]
 }

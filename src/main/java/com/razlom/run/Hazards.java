@@ -59,6 +59,7 @@ public final class Hazards {
 
     enum LaneKind {
         PRESS(7, 1.05f, 20, 6, 5, Messages.STYLE_SPARKS, Blocks.WAXED_EXPOSED_CUT_COPPER),
+        CRYPT_PRESS(2, 0.48f, 16, 60, 6, Messages.STYLE_SPARKS, Blocks.WAXED_EXPOSED_CUT_COPPER),
         SLAG(9, 1.05f, 24, 7, 6, Messages.STYLE_FIRE, Blocks.WAXED_WEATHERED_CUT_COPPER),
         BELL(7, 0.9f, 24, 5, 5, Messages.STYLE_RUNE, Blocks.WAXED_OXIDIZED_CUT_COPPER);
 
@@ -81,6 +82,7 @@ public final class Hazards {
         static LaneKind forType(String type) {
             return switch (type) {
                 case "press" -> PRESS;
+                case PressCrypt.PRESS -> CRYPT_PRESS;
                 case "slag" -> SLAG;
                 case "bell" -> BELL;
                 default -> null;
@@ -98,12 +100,14 @@ public final class Hazards {
     private static final class Lane {
         final LaneKind kind;
         final AttackShape.Line shape;
+        final BlockPos pedal;
         int triggerAt = -1;
         int readyAt;
 
-        Lane(LaneKind kind, AttackShape.Line shape) {
+        Lane(LaneKind kind, AttackShape.Line shape, BlockPos pedal) {
             this.kind = kind;
             this.shape = shape;
+            this.pedal = pedal;
         }
 
         void reset() {
@@ -148,7 +152,12 @@ public final class Hazards {
                 case "steam" -> vents.add(new Vent(center.offset(h.pos()[0], 0, h.pos()[1]), (i++ * 37) % STEAM_PERIOD));
                 default -> {
                     LaneKind kind = LaneKind.forType(h.type());
-                    if (kind != null) lanes.add(new Lane(kind, kind.shape(center, h)));
+                    if (kind != null) {
+                        BlockPos pedal = kind == LaneKind.CRYPT_PRESS
+                                ? PressCrypt.pedal(center.offset(h.pos()[0], 0, h.pos()[1]), Direction.byName(h.dir()))
+                                : null;
+                        lanes.add(new Lane(kind, kind.shape(center, h), pedal));
+                    }
                 }
             }
         }
@@ -213,8 +222,32 @@ public final class Hazards {
         return bridge != null && bridge.pending();
     }
 
+    public void onProjectile(ServerPlayer player, Vec3 from, Vec3 to) {
+        if (run.pressCrypt() != null && run.playerId().equals(player.getUUID())) run.pressCrypt().shotMask(player, from, to);
+    }
+
+    public void onDash(ServerPlayer player, Vec3 from, Vec3 to) {
+        if (run.pressCrypt() == null || !canOperate(player) || from.distanceToSqr(to) < 0.25) return;
+        var start = from.add(0, 0.2, 0);
+        var end = to.add(0, 0.2, 0);
+        for (Lane lane : lanes) {
+            if (lane.pedal == null || lane.triggerAt >= 0 || combatTicks < lane.readyAt) continue;
+            var trigger = new AABB(lane.pedal).inflate(0.25, 0, 0.25);
+            if (trigger.contains(start) || trigger.contains(end) || trigger.clip(start, end).isPresent()) {
+                armCryptPress(player, lane, combatTicks);
+                run.telemetry().environment(PressCrypt.PRESS, true);
+            }
+        }
+    }
+
+    private void armCryptPress(ServerPlayer player, Lane lane, int elapsed) {
+        lane.triggerAt = elapsed + lane.kind.warning;
+        warnLane(player, lane);
+    }
+
     /** Удар игрока фигурой: задетые урны загораются. */
     public void onStrike(ServerPlayer p, AttackShape shape) {
+        if (run.pressCrypt() != null && run.playerId().equals(p.getUUID())) run.pressCrypt().strikeMask(p, shape);
         if (canOperate(p)) {
             for (ArenaDevice device : devices) {
                 if ((device.kind == ArenaDevice.Kind.RELAY
@@ -243,6 +276,8 @@ public final class Hazards {
 
     /** Брошенный молот прошёл через объём: задетые урны загораются. */
     public void onSweep(ServerPlayer p, AABB box, boolean outbound) {
+        if (run.pressCrypt() != null && run.playerId().equals(p.getUUID()))
+            run.pressCrypt().sweepMask(p, box);
         if (outbound && canOperate(p)) {
             for (ArenaDevice device : devices) {
                 if (device.acceptsThrow() && box.intersects(new AABB(device.control))) {
@@ -586,7 +621,15 @@ public final class Hazards {
         int tick = elapsed % Math.max(120, lanes.size() * 65);
         for (int i = 0; i < lanes.size(); i++) {
             Lane lane = lanes.get(i);
-            if (lane.kind == LaneKind.PRESS) {
+            if (lane.kind == LaneKind.CRYPT_PRESS) {
+                if (elapsed == lane.triggerAt) {
+                    hitLane(p, lane);
+                    lane.triggerAt = -1;
+                    lane.readyAt = elapsed + 65;
+                } else if (lane.triggerAt < 0 && elapsed >= lane.readyAt && elapsed % 180 == 30 + (i / 5) * 45) {
+                    armCryptPress(p, lane, elapsed);
+                }
+            } else if (lane.kind == LaneKind.PRESS) {
                 if (elapsed == lane.triggerAt) {
                     hitLane(p, lane);
                     lane.triggerAt = -1;
@@ -616,7 +659,7 @@ public final class Hazards {
         Net.toPlayer(p, new Messages.Telegraph(-1, lane.kind.style, lane.kind.warning, lane.shape));
         run.level().playSound(null, lane.kind == LaneKind.BELL ? bellFoot(lane).above(3) : BlockPos.containing(lane.shape.center()),
                 switch (lane.kind) {
-                    case PRESS -> SoundEvents.PISTON_EXTEND;
+                    case PRESS, CRYPT_PRESS -> SoundEvents.PISTON_EXTEND;
                     case SLAG -> SoundEvents.LAVA_POP;
                     case BELL -> SoundEvents.BELL_RESONATE;
                 },
@@ -626,7 +669,7 @@ public final class Hazards {
     private void hitLane(ServerPlayer p, Lane lane) {
         burst(p, lane.kind.name().toLowerCase(java.util.Locale.ROOT), lane.shape, lane.kind.enemyDamage, lane.kind.playerDamage, lane.kind == LaneKind.BELL ? 1.1 : 0.45, 0.15);
         var particles = switch (lane.kind) {
-            case PRESS -> ParticleTypes.CRIT;
+            case PRESS, CRYPT_PRESS -> ParticleTypes.CRIT;
             case SLAG -> ParticleTypes.FLAME;
             case BELL -> ParticleTypes.SOUL;
         };
@@ -635,7 +678,7 @@ public final class Hazards {
         }
         run.level().playSound(null, lane.kind == LaneKind.BELL ? bellFoot(lane).above(3) : BlockPos.containing(lane.shape.center()),
                 switch (lane.kind) {
-                    case PRESS -> SoundEvents.ANVIL_LAND;
+                    case PRESS, CRYPT_PRESS -> SoundEvents.ANVIL_LAND;
                     case SLAG -> SoundEvents.LAVA_EXTINGUISH;
                     case BELL -> SoundEvents.BELL_BLOCK;
                 },

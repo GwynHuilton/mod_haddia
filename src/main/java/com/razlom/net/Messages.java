@@ -251,7 +251,12 @@ public final class Messages {
     }
 
     public record LootOffer(long runId, int room, com.razlom.run.WeaponLoot.View current,
-                            com.razlom.run.WeaponLoot.View found, List<String> dormantBoonKeys) implements CustomPacketPayload {
+                            com.razlom.run.WeaponLoot.View found, List<String> dormantBoonKeys, boolean twoBoons) implements CustomPacketPayload {
+        public LootOffer(long runId, int room, com.razlom.run.WeaponLoot.View current,
+                         com.razlom.run.WeaponLoot.View found, List<String> dormantBoonKeys) {
+            this(runId, room, current, found, dormantBoonKeys, false);
+        }
+
         public static final Type<LootOffer> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Razlom.MODID, "loot_offer"));
         public static final StreamCodec<FriendlyByteBuf, LootOffer> CODEC = StreamCodec.of(
                 (buf, offer) -> {
@@ -260,9 +265,10 @@ public final class Messages {
                     offer.current.write(buf);
                     offer.found.write(buf);
                     buf.writeCollection(offer.dormantBoonKeys, (b, key) -> b.writeUtf(key));
+                    buf.writeBoolean(offer.twoBoons);
                 },
                 buf -> new LootOffer(buf.readLong(), buf.readVarInt(), com.razlom.run.WeaponLoot.View.read(buf),
-                        com.razlom.run.WeaponLoot.View.read(buf), buf.readList(FriendlyByteBuf::readUtf)));
+                        com.razlom.run.WeaponLoot.View.read(buf), buf.readList(FriendlyByteBuf::readUtf), buf.readBoolean()));
         @Override public Type<LootOffer> type() { return TYPE; }
     }
 

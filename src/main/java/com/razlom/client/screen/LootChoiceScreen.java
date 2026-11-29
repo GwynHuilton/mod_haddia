@@ -26,7 +26,7 @@ public final class LootChoiceScreen extends Screen {
 
     @Override protected void init() {
         int w = panelWidth(), y = top() + 157;
-        addRenderableWidget(Button.builder(Component.translatable("razlom.loot.keep"), button -> choose(false))
+        addRenderableWidget(Button.builder(Component.translatable(offer.twoBoons() ? "razlom.crypt.two_boons" : "razlom.loot.keep"), button -> choose(false))
                 .bounds(width / 2 - w - 4, y, w, 20).build());
         addRenderableWidget(Button.builder(Component.translatable("razlom.loot.equip"), button -> choose(true))
                 .bounds(width / 2 + 4, y, w, 20).build());
